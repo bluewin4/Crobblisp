@@ -10,8 +10,13 @@ Honestly though take it with a grain of salt, heh, and if it differs we should r
 
 ```bash
 npm test          # 42 model tests, no dependencies
-python3 -m http.server 8765   # then open http://localhost:8765
+npm run serve     # then open http://localhost:8765
 ```
+
+Use that server rather than `python3 -m http.server`: it sends `Cache-Control:
+no-store`, and without it a browser will heuristically cache an ES module and
+serve you the old code after an edit — a silent failure that looks exactly like
+a bug in the model. See the docstring in `scripts/serve.py`.
 <img width="817" height="915" alt="Screenshot 2026-07-27 at 5 30 02 PM" src="https://github.com/user-attachments/assets/af76b87f-643a-405d-86b0-332d5bc973e2" />
 
 
@@ -230,6 +235,7 @@ src/model/     pure, testable, no DOM
   recipe.js      orchestration and gram scaling
 src/ui/        canvas ternary chart + recipe view
 test/          42 tests
+assets/        favicon + social card, rendered from the chart (see end)
 ```
 
 ## The second triangle — poured batters
@@ -414,3 +420,18 @@ Three ways forward, none of them free:
 - The poured family rests on two, one and one source per vertex, against 13–18
   for each rubbed vertex. It is a sketch of a real region, not the same grade of
   evidence, and nothing in it is rating-validated.
+
+## Regenerating the images
+
+`assets/` is not hand-drawn: `scripts/make-images.mjs` loads `src/ui/triangle.js`
+in a headless Chromium and crops the same chart the page draws, so the favicon is
+the quality surface itself and changing a vertex value changes the icon.
+
+```bash
+npm i -D playwright-core && npx playwright install chromium
+node scripts/make-images.mjs
+```
+
+The browser is a build-time tool only; the site still has no dependencies. The
+repository social preview can't be set from the API — upload
+`assets/social-preview.png` under **Settings → General → Social preview**.

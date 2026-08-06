@@ -1,0 +1,81 @@
+{
+  "bakedOn": "2026-08-06",
+  "id": "2026-08-06-rubbed-crobblisp-cc86",
+  "outcome": {
+    "deviations": null,
+    "followedRecipe": true,
+    "observations": [
+      "both-textures",
+      "clumps-held",
+      "top-crisp"
+    ],
+    "ovenType": "unknown",
+    "rating": 4,
+    "review": "brown and nice",
+    "wouldBakeAgain": null
+  },
+  "point": {
+    "berry": "mixed",
+    "coords": {
+      "cobbler": 0.3333,
+      "crisp": 0.3333,
+      "crumble": 0.3333
+    },
+    "diet": {
+      "glutenFree": false,
+      "vegan": false
+    },
+    "dish": "square20",
+    "family": "rubbed"
+  },
+  "predicted": {
+    "calibrated": true,
+    "components": {
+      "cohesion": 1,
+      "cooked": 0.897,
+      "depth": 0.64,
+      "height": 0.977,
+      "stratification": 0.595,
+      "surfaceCrisp": 0.554,
+      "underside": 0.77
+    },
+    "overall": 0.766,
+    "scoreDomain": [
+      0.62,
+      0.98
+    ],
+    "vertices": "9ab3f622"
+  },
+  "resolved": {
+    "assembly": null,
+    "bakeMinutes": 46,
+    "basisPer100": {
+      "bakingPowder": 1.33,
+      "bakingSoda": 0.23,
+      "butter": 60.57,
+      "buttermilk": 26.67,
+      "flour": 86.33,
+      "oats": 13.67,
+      "salt": 1.33,
+      "sugar": 54
+    },
+    "grams": {
+      "butter": 101.9,
+      "egg": 0,
+      "flour": 145.3,
+      "liquid": 44.9,
+      "oats": 23,
+      "salt": 2.24,
+      "sugar": 90.9,
+      "total": 410.7
+    },
+    "hydration": 26.7,
+    "loadGPerCm2": 1.027,
+    "morphology": "rollable-sheet",
+    "ovenC": 190,
+    "prebakeMinutes": 0,
+    "restMinutes": 15
+  },
+  "schema": "crobble-bake/1",
+  "submittedAt": "2026-08-06T13:13:40.257Z"
+}

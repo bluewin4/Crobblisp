@@ -1,0 +1,79 @@
+{
+  "bakedOn": "2026-08-06",
+  "id": "2026-08-06-poured-batter-cobbler-b5b9",
+  "outcome": {
+    "deviations": null,
+    "followedRecipe": true,
+    "observations": [
+      "filling-just-set",
+      "inverted",
+      "set-through",
+      "steamed-underside"
+    ],
+    "ovenType": "unknown",
+    "rating": 5,
+    "review": null,
+    "wouldBakeAgain": null
+  },
+  "point": {
+    "berry": "mixed",
+    "coords": {
+      "batter": 1,
+      "cake": 0,
+      "sonker": 0
+    },
+    "diet": {
+      "glutenFree": false,
+      "vegan": true
+    },
+    "dish": "square20",
+    "family": "poured"
+  },
+  "predicted": {
+    "calibrated": false,
+    "components": {
+      "dilution": 1,
+      "lid": 0.909,
+      "set": 0.65
+    },
+    "overall": 0.809,
+    "scoreDomain": [
+      0.55,
+      0.9
+    ],
+    "vertices": "e577aa74"
+  },
+  "resolved": {
+    "assembly": "self-inverting",
+    "bakeMinutes": 38,
+    "basisPer100": {
+      "bakingPowder": 4.8,
+      "bakingSoda": 0,
+      "butter": 91.38,
+      "buttermilk": 139,
+      "egg": 0,
+      "flour": 100,
+      "oats": 0,
+      "salt": 2.4,
+      "sugar": 158
+    },
+    "grams": {
+      "butter": 82.6,
+      "egg": 0,
+      "flour": 90.4,
+      "liquid": 125.7,
+      "oats": 0,
+      "salt": 2.17,
+      "sugar": 142.8,
+      "total": 448
+    },
+    "hydration": 143.2,
+    "loadGPerCm2": 1.12,
+    "morphology": "full-inversion",
+    "ovenC": 175,
+    "prebakeMinutes": 0,
+    "restMinutes": 10
+  },
+  "schema": "crobble-bake/1",
+  "submittedAt": "2026-08-06T13:14:45.014Z"
+}

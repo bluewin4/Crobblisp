@@ -24,10 +24,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - run: npm test
 
   deploy:
@@ -37,12 +37,18 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      # enablement: true turns Pages on via the API, so this workflow bootstraps
-      # itself rather than needing Settings -> Pages flipped first.
+      - uses: actions/checkout@v5
+      # NO enablement here, and the omission is the fix. An earlier version set
+      # `enablement: true` on the theory that the workflow could bootstrap the
+      # Pages site itself. It cannot: creating a site calls POST /repos/.../pages,
+      # which needs ADMIN on the repo, and the workflow's `pages: write` grant
+      # only authorises deploying to a site that already exists. The default
+      # GITHUB_TOKEN never has admin, so the create was refused ("Resource not
+      # accessible by integration") and the whole deploy failed.
+      #
+      # Pages must be switched on once, by a human, in Settings -> Pages ->
+      # Source: GitHub Actions. After that this step finds the site and deploys.
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

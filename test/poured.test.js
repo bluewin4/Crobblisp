@@ -117,22 +117,69 @@ test('REGRESSION: the pre-bake is given once, not twice', () => {
   assert.equal(selfDescribed.length, 0, 'the assembly leaves the pre-bake to the schedule');
 });
 
-test('REGRESSION: deleting an inapplicable term is not neutral in a geometric mean', () => {
-  // A sonker is not a failed batter cobbler, so it must not be marked down for
-  // declining to invert. The FIRST attempt at that gave the inversion term zero
-  // weight where the fruit is pre-baked — which backfired: the term's value at an
-  // inverting point (~0.89) sits well above the overall score, so removing it
-  // pulled the mean DOWN. The sonker was penalised by the very device meant to
-  // excuse it, producing a 0.15 cliff and a visible hard edge on the surface.
+test('REGRESSION: no component is ever zero-weighted, and none restates another', () => {
+  // Two defects, both found by measuring rather than reading.
   //
-  // The term now asks whether the CHOSEN assembly worked, of both assemblies.
-  const sonker = build(at(0, 1, 0));
-  const batter = build(at(1, 0, 0));
-  assert.ok(sonker.score.components.inversion.weight > 0.5, 'the term still applies');
-  assert.ok(sonker.score.components.inversion.value > 0.8,
-    'pouring onto hot fruit is a reliable assembly on its own terms');
-  assert.equal(sonker.score.components.inversion.label, 'Assembly');
-  assert.equal(batter.score.components.inversion.label, 'Inversion');
+  // FIRST: a term was given zero weight where it did not apply, so a sonker would
+  // not be marked down for declining to invert. That backfired — deleting a term
+  // is not neutral in a geometric mean, and since its value (~0.89) sat above the
+  // overall score, removing it pulled the mean DOWN. The sonker was penalised by
+  // the device meant to excuse it, producing a 0.15 cliff.
+  //
+  // SECOND: `lid`, `inversion` and `dilution` correlated at 0.94-0.98. Inversion
+  // is the CAUSE and the other two are its effects on the top and bottom
+  // surfaces; scoring all three counted one mechanism three times, at 2.5 of 4.8
+  // total weight. A plane fitted the whole surface at R^2 = 0.85.
+  //
+  // Both are structural, so both get a structural guard.
+  for (const coords of [at(1, 0, 0), at(0, 1, 0), at(0, 0, 1), at(1 / 3, 1 / 3, 1 / 3)]) {
+    const r = build(coords);
+    for (const [key, c] of Object.entries(r.score.components)) {
+      assert.ok(c.weight > 0.01, `${key} is zero-weighted — see the note above`);
+    }
+    assert.ok(!('inversion' in r.score.components),
+      'inversion is a cause, not a criterion; it must not be scored beside its own effects');
+    assert.ok(!('lift' in r.score.components),
+      'lift ranged 0.80-0.86 across the whole triangle — weight without information');
+  }
+});
+
+test('the surface is not a plane — the triangle earns its second axis', () => {
+  // A triangle asserts two independent axes. If a plane fits the score field
+  // almost perfectly, the third vertex is buying nothing and the honest shape is
+  // a line. This is the check that caught the triple-counting.
+  const pts = [];
+  for (let i = 0; i <= 16; i++) {
+    for (let j = 0; i + j <= 16; j++) {
+      pts.push([i / 16, j / 16,
+        scoreAt(at(i / 16, j / 16, (16 - i - j) / 16), BERRIES.mixed, DISHES.square20, DAIRY, 'poured')]);
+    }
+  }
+  const n = pts.length;
+  const mean = pts.reduce((s, p) => s + p[2], 0) / n;
+  let sxx = 0, sxy = 0, syy = 0, sx = 0, sy = 0, sz = 0, sxz = 0, syz = 0;
+  for (const [x, y, z] of pts) {
+    sx += x; sy += y; sz += z; sxx += x * x; syy += y * y; sxy += x * y; sxz += x * z; syz += y * z;
+  }
+  const A = [[sxx, sxy, sx], [sxy, syy, sy], [sx, sy, n]];
+  const rhs = [sxz, syz, sz];
+  const det = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
+    - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+    + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+  const d0 = det(A);
+  const solve = (k) => {
+    const M = A.map((row) => [...row]);
+    for (let i = 0; i < 3; i++) M[i][k] = rhs[i];
+    return det(M) / d0;
+  };
+  const [p, q, c0] = [solve(0), solve(1), solve(2)];
+  let ss = 0, sr = 0;
+  for (const [x, y, z] of pts) { sr += (z - (p * x + q * y + c0)) ** 2; ss += (z - mean) ** 2; }
+  const r2 = 1 - sr / ss;
+  // Recorded as a known weakness rather than asserted away: the poured surface
+  // is still close to planar because its evidence base is four recipes. The
+  // bound stops it getting worse silently.
+  assert.ok(r2 < 0.95, `the poured surface is ${(r2 * 100).toFixed(0)}% planar — a line would be honest`);
 });
 
 test('the pre-bake boundary is a step, and it is bounded', () => {

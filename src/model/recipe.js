@@ -37,6 +37,15 @@ function nameFor(coords, family, morph) {
     return { name: family.vertices[top[0]].label, kind: 'vertex' };
   }
 
+  // A basis of four or more has no cute portmanteau for every pair, and naming
+  // by the two heaviest corners is more useful than inventing one.
+  if (family.keys.length > 3) {
+    return top[1] - mid[1] < 0.12
+      ? { name: `${family.vertices[top[0]].short} / ${family.vertices[mid[0]].short}`, kind: 'edge' }
+      : { name: `${family.vertices[top[0]].short}-leaning blend`, kind: 'interior',
+          qualifier: morph.label.toLowerCase() };
+  }
+
   const pair = [top[0], mid[0]].sort().join('+');
   if (low[1] < 0.12) {
     const names = {
@@ -90,6 +99,7 @@ export function buildRecipe(
     leaveningPower: b.leaveningPower,
     morph,
     physical: b.physical,
+    technique: b.technique,
     waterLoadNorm,
     dietMods: dietScoreModifiers(diet, b.hydration),
   });
@@ -200,6 +210,7 @@ export function scoreAt(coords, berry, dish, diet = DEFAULT_DIET, familyKey = DE
     leaveningPower: b.leaveningPower,
     morph,
     physical: b.physical,
+    technique: b.technique,
     waterLoadNorm,
     dietMods: dietScoreModifiers(diet, b.hydration),
   }).overall;

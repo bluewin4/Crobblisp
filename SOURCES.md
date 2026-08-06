@@ -1161,7 +1161,17 @@ no assembly method exists.
 `test('THE GAP IS REAL')` asserts the rubbed triangle tops out at 80 and the
 poured one bottoms out at 85, with no overlap.
 
-### 11.2 Fat state is discrete
+### 11.2 Fat state is discrete — RETRACTED IN PART, see §14.2
+
+**This section over-stated its case.** Fat state has no intermediate, which is
+true, but both endpoints are ordinary and a dimension with two live endpoints is
+a *choice*, not a wall. Treating it as a wall put 9 surveyed records out of
+reach — including the 5★/74 apple crisp that anchors the crisp corner. The
+separation between the families is carried by the liquid gap of §11.1 alone.
+
+The original argument follows, for the record.
+
+#### 11.2 (as written)
 
 15 of 15 sweet biscuit cobbler toppings containing butter use it **cold**. All
 four poured sources use it **melted or softened**. There is no continuum between
@@ -1408,3 +1418,199 @@ failure in a place that feeds the filling calculation.
 
 Neither is fixed here. Both are recorded so that no figure derived from this
 corpus is read as more complete than it is.
+
+
+## 14. The recipe space
+
+`src/model/space.js`. One space; a recipe is a point; a **basis** is any ordered
+set of points; interpolation is their affine combination. Two points give a line,
+three a triangle, four a tetrahedron — nothing assumes three. The families become
+named bases rather than modules, and every surveyed recipe is now a point, so any
+of them can serve as a vertex (`node scripts/interpolate.mjs a b`).
+
+The reason this is worth doing is not tidiness. It moves structural claims out of
+prose, where nothing can check them, and into data, where a test can.
+
+### 14.1 What is not affine
+
+- **Discrete dimensions.** Fat is cold or melted; there is no 50%. These take a
+  plurality of the contributing weights, never an average.
+- **`switchable`.** Not every discrete dimension is a wall. A wall has no legal
+  crossing; a *choice* has no intermediate but two ordinary endpoints. Getting
+  this distinction wrong in either direction either forbids legal blends or
+  permits impossible ones.
+- **Gaps in a continuous axis.** Liquid is continuous but its surveyed values are
+  bimodal. That is a hole, not discreteness, and it is declared as one.
+
+### 14.2 Three corrections the machinery forced
+
+**Fat state is a choice, not a wall.** Declaring it a wall split the corpus into
+five unreachable islands. Four of them contained real recipes, and one contained
+`crisp-inspired-taste` — 5★ from 74 ratings, melted butter, and one of the six
+recipes `validate-corners.mjs` counts as *anchoring the crisp corner*. Anchoring a
+corner with a recipe the model cannot represent is not a validation. With fat
+state switchable the corpus is one region, and the families are separated by the
+liquid gap alone.
+
+**Components must exclude switchable dimensions.** A dimension available at every
+composition cannot disconnect anything.
+
+**The liquid gap is scoped to egg-free mixtures.** The dough and batter clusters
+were measured on cobbler doughs, every one egg-free, so added liquid and total
+water coincide there. They do not coincide in an egg batter: King Arthur's
+pudding cake pours at 23 parts milk because two eggs bring 62 parts more. The
+unscoped gap put that published recipe inside the unmakeable zone.
+
+### 14.3 What it now says
+
+| | |
+|---|---|
+| corpus components | **1** (was 5 before the fat-state correction) |
+| rubbed triangle unmakeable | **0%** |
+| poured triangle unmakeable | **6.5%** |
+| cobbler → batter cobbler | blocked for 20% of the line, at liquid 82–94 |
+
+The poured sliver is a real prediction, not a bounds error: the sonker vertex
+sits at liquid 96, two above the gap, so a mostly-sonker blend with a little
+pudding cake — which pulls liquid down without bringing much egg — lands near 92.
+A test bounds it rather than defining it away.
+
+### 14.4 Nuts
+
+`nuts` is now a dimension. The coverage audit (§13) found them dropped from 10 of
+59 records, running to 63% of flour weight in Delia's crumble. A fixed field list
+could not hold them; a space gains an axis and every recipe without nuts sits at
+zero. **They are not yet in any vertex or scored** — the dimension exists, the
+model does not use it.
+
+### 14.5 Still to do
+
+The UI drives the two preset bases. Arbitrary bases — pick any two corpus recipes
+and interpolate — work in the model and in `scripts/interpolate.mjs`, but have no
+interface. The morphology, bake and score models remain family-specific and are
+not part of the space; only composition and technique are.
+
+
+## 15. Embedding the corpus — what the clusters say about the vertices
+
+`python3 scripts/embed-cluster.py` → `data/clusters.json`
+
+398 in-family recipes embedded in the model's own space and k-means clustered.
+k = 4 by silhouette (0.346).
+
+### 15.1 Which dataset, and why only one
+
+Three candidates were tested. **Composition needs quantities WITH units**, and
+only one has them:
+
+| dataset | ingredient lines carrying a unit |
+|---|---|
+| `prashantsingh001/recipes-64k` | **94%** — full verbatim lines |
+| `kaggle/recipe-ingredients-dataset` | 0.3% — ingredient names only |
+| `andykhanhs/recipe` | 0% — a re-upload of the Food.com dump |
+| Food.com (original) | 0% of 334,267 tokens |
+
+### 15.2 The clusters
+
+| n | oats | fat | sugar | liquid | leaven | nuts | melted | reads as |
+|---|---|---|---|---|---|---|---|---|
+| 142 | 47 | 63 | 119 | 1 | 0 | 5 | 42% | **crisp** |
+| 96 | 0 | 90 | 198 | 174 | 4 | 2 | **92%** | **batter cobbler / dump cake** |
+| 91 | 0 | 40 | 106 | 33 | 3 | 2 | 33% | lean mixed cobbler |
+| 69 | 6 | 98 | 199 | 0 | 1 | 12 | 19% | rich nutty streusel |
+
+### 15.3 Three findings, in order of consequence
+
+**The batter cobbler is real and it is the second-largest mode — n = 96, 24% of
+the family, 92% melted fat.** The poured family's existence is strongly
+corroborated by data that had no part in creating it. The batter vertex is
+directionally right on fat (90 measured vs 88 assumed) and understates the rest:
+sugar 198 vs 158, liquid 174 vs 139.
+
+**Sonker and pudding cake are NOT modes.** Both sit further from every centroid
+(d = 0.92 and 1.12) than any cluster sits from any other. They are real dishes
+and rare ones. *This is why the poured triangle is weak*: one vertex on a large
+cluster and two on singletons cannot span two independent axes, which is exactly
+what the 83% planar surface was reporting.
+
+**No biscuit-cobbler cluster appeared at all.** The nearest (n = 91) carries 33
+parts liquid against the cobbler vertex's 80. In this mass-market corpus
+"cobbler" overwhelmingly means the batter kind. The curated tier-1 corpus and
+this one disagree about what the word denotes, and neither is wrong — they
+describe different populations.
+
+Also: **sugar runs far higher here than in the curated corpus** (crisp cluster
+119 vs the vertex's 75). `vertices.js` set crisp sugar deliberately at "the
+lower-middle of the real distribution"; against mass-market recipes it is low.
+And **nuts reach 12 parts in one cluster**, confirming §13 that dropping them
+loses real mass.
+
+### 15.4 Acted on — see §16
+
+
+## 16. The unified basis — vertices found, not chosen
+
+`src/model/unified/` (generated), selectable as **Technique → Unified (clustered)**.
+
+The four cluster centroids of §15 are now a basis: a **tetrahedron over the one
+space**, with the 398 recipes that produced it plotted on it.
+
+| vertex | n | fat | sugar | liquid | oats | nuts | technique |
+|---|---|---|---|---|---|---|---|
+| Oat crisp | 142 | 63 | 119 | 1 | 47 | 4.5 | cold, on top |
+| Dump batter | 96 | 90 | 198 | 174 | 0 | 1.7 | **melted, under fruit** |
+| Lean cobbler | 91 | 40 | 106 | 33 | 0.4 | 2.1 | cold, on top |
+| Rich streusel | 69 | 98 | 199 | 0 | 5.6 | **12** | cold, on top |
+
+### 16.1 It is measurably better than the basis it replaces
+
+| | simplex dim | planar R² | score span |
+|---|---|---|---|
+| Rubbed (hand-built) | 2 | 0.188 | 0.282 |
+| Poured (hand-built) | 2 | **0.837** | 0.146 |
+| **Unified (clustered)** | **3** | **0.360** | **0.332** |
+
+The poured triangle was 84% a flat plane — a triangle asserting an axis its data
+could not support. The clustered basis is 36% planar and carries the widest
+dynamic range of the three. A test fails if it ever stops beating the poured one.
+
+### 16.2 Three things the build required
+
+**The projection had to be generalised.** It solved a hardcoded three-vertex
+system. It now handles any k: unconstrained least squares in the affine subspace,
+and where that lands outside the simplex, exact recursion over the facets. The
+k = 3 path reduces to the previous behaviour, which the existing tests pin.
+
+**The physics is dispatched on technique.** Three vertices are cold-fat toppings
+on the fruit; the dump-batter vertex is melted fat under it. Those are different
+models — one about how much topping stands clear of the fruit, the other about
+whether the batter rises through — so the morphology and score are chosen by the
+blended technique coordinate. That creates a step where a blend crosses over, and
+it is the honest kind: at that point a cook does one thing or the other.
+
+**Physical properties are inherited and labelled.** The clustering source carries
+no pan sizes, oven temperatures or bake times, so each vertex borrows them from
+its nearest hand-built counterpart via `inheritedFrom`. Mass uses measured load
+per cm² for all four rather than the rubbed family's thickness-and-density chain,
+because blending across two derivations would be worse than using one measured
+rule.
+
+### 16.3 What the plotted recipes say about their own basis
+
+Of 405 clustered recipes projected onto the basis their centroids define, **244
+are plottable and 158 comfortably on-plane** — median residual 0.190, just above
+the 0.18 on-plane threshold.
+
+So four centroids capture the modes and **not** the spread. That is not a defect
+in the clustering; it is what a 3-simplex can do against a seven-dimensional
+cloud, and the residual is the honest report of it. The curated corpus fares
+slightly worse on the same basis (median 0.222), which is the same disagreement
+between populations recorded in §15.3 seen from the other direction.
+
+### 16.4 Population, stated plainly
+
+These vertices describe **mass-market American home cooking**: crisp sugar 119
+against the curated corpus's 75. The other two bases describe curated tier-1
+sources. Both are on the same colour domain because both are scored by the same
+sub-models, but they are answers to different questions — "what people post"
+versus "what tests best" — and the UI says so.

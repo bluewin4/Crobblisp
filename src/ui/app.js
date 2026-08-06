@@ -118,6 +118,16 @@ function refreshMarkers(chart) {
     : '';
 }
 
+function syncDepthControl(chart) {
+  const extra = family().keys.slice(3);
+  const box = $('#depth-control');
+  box.hidden = extra.length === 0;
+  if (!extra.length) return;
+  $('#depth-label').textContent = family().vertices[extra[0]].short;
+  $('#depth').value = String(Math.round((chart?.depth ?? 0) * 100));
+  $('#depth-out').textContent = `${$('#depth').value}%`;
+}
+
 function refresh(chart) {
   const r = recipe(state.coords);
   renderRecipe($('#recipe'), r);
@@ -140,12 +150,26 @@ function refresh(chart) {
 
   // The visible seam on the poured surface is a real branch, not an artefact.
   // Saying so is cheaper than having it read as a rendering bug.
-  if (chart) refreshMarkers(chart);
-  $('#surface-note').innerHTML =
-    state.familyKey === 'poured'
-      ? ' The seam is real, not a rendering fault: past half a sonker the fruit is pre-baked and'
-        + ' the batter goes on top, which forecloses the inversion.'
-      : '';
+  if (chart) { refreshMarkers(chart); syncDepthControl(chart); }
+  // One note per basis, because what needs saying differs completely between them
+  // and a single sentence covering all three said something false about each.
+  const NOTES = {
+    rubbed:
+      '<strong>Calibrated:</strong> eight surveyed recipes rated 4.5★ or better were scored'
+      + ' against this surface and none falls below 0.70.',
+    poured:
+      '<strong>Not calibrated —</strong> no poured source in the corpus carries a rating, so this'
+      + ' scale is not comparable with the others. The visible seam is real, not a rendering fault:'
+      + ' past half a sonker the fruit is pre-baked and the batter goes on top, which forecloses'
+      + ' the inversion.',
+    unified:
+      '<strong>Four vertices found by clustering 398 real recipes, not chosen</strong> — and those'
+      + ' recipes are the markers. The triangle shows three corners; the slider travels toward the'
+      + ' fourth, and markers fade as they leave the face you are looking at. This population is'
+      + ' mass-market home cooking, which runs considerably sweeter than the curated corpus the'
+      + ' other two bases come from.',
+  };
+  $('#surface-note').innerHTML = NOTES[state.familyKey] ?? '';
 }
 
 /**
@@ -210,6 +234,7 @@ function init() {
     chart.setFamily(f, false);
     chart.setContext(berry(), dish(), state.diet);
     renderPresets(chart);
+    syncDepthControl(chart);
     // Land on the centroid of the new triangle rather than carrying coordinates
     // across — the corner names do not correspond between families.
     const centre = {};
@@ -243,6 +268,15 @@ function init() {
 
   const anchorBox = $('#show-anchors');
   anchorBox.addEventListener('change', () => chart.setShowAnchors(anchorBox.checked));
+
+  // DEPTH, for a basis with more than three vertices. A triangle cannot show a
+  // tetrahedron, so the fourth vertex gets a slider: the drawn face is the first
+  // three, and this travels out of it toward the fourth.
+  const depth = $('#depth');
+  depth.addEventListener('input', () => {
+    chart.setDepth(Number(depth.value) / 100);
+    $('#depth-out').textContent = `${depth.value}%`;
+  });
 
   renderPresets(chart);
 

@@ -534,3 +534,11 @@ button.link.danger { color: var(--text-muted); font-size: 12px; margin-left: aut
 .cite { display: inline-flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .cite a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .cite a:hover { color: var(--accent, #2a78d6); }
+
+/* Depth control — the fourth vertex of a tetrahedral basis. */
+.depth-control {
+  display: flex; align-items: center; gap: 10px;
+  margin: 10px 0 2px; font-size: 13px;
+}
+.depth-control input[type="range"] { flex: 1 1 160px; max-width: 260px; }
+.depth-control output { color: var(--text-muted); min-width: 3.2em; text-align: right; }

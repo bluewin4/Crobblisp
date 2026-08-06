@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crobble — two simplexes of fruit-dessert toppings</title>
+<title>Crobble — a composition space for fruit-dessert toppings</title>
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
@@ -18,11 +18,13 @@
       the shaping technique and the quantities all follow from it.
     </p>
     <p>
-      <strong>Technique</strong> switches to a second triangle — batter cobbler,
-      sonker and pudding cake. Separate rather than joined because the survey found
-      nothing between them: cobbler liquid clusters at 41–72 parts per 100 flour and
-      again at 94–176, and a mixture in the gap is too slack to drop and too stiff
-      to pour.
+      <strong>Technique</strong> switches basis. <em>Poured batter</em> is a second
+      hand-built triangle — batter cobbler, sonker, pudding cake — kept separate
+      because the survey found nothing between the two: cobbler liquid clusters at
+      41–72 parts per 100 flour and again at 94–176, and a mixture in the gap is too
+      slack to drop and too stiff to pour. <em>Unified</em> abandons hand-picking
+      altogether: four vertices found by clustering 398 real recipes, with those
+      recipes plotted on the surface they produced.
     </p>
   </header>
 
@@ -64,12 +66,15 @@
         <figcaption>
           Click or drag to choose a blend; arrow keys nudge it. The surface is
           <em>not</em> corrected — the model scores each point and shows the terrain.
-          <strong>The two techniques have separate scales and are not comparable:</strong>
-          the rubbed one is calibrated against eight recipes rated 4.5★ or better;
-          no poured source carries a rating at all.
           <span id="surface-note"></span>
         </figcaption>
       </figure>
+
+      <div class="depth-control" id="depth-control" hidden>
+        <label for="depth">Toward <b id="depth-label"></b></label>
+        <input type="range" id="depth" min="0" max="100" value="0">
+        <output id="depth-out">0%</output>
+      </div>
 
       <label class="switch anchors-toggle">
         <input type="checkbox" id="show-anchors" checked>

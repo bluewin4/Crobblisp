@@ -62,6 +62,10 @@ export class TriangleChart {
     this.anchors = [];      // surveyed recipes, projected
     this.bakes = [];        // the viewer's own rated bakes
     this.showAnchors = true;
+    // Weight of the FOURTH vertex, for a tetrahedral basis. The triangle shows
+    // the first three; this is the depth into the fourth. A 3-point basis
+    // ignores it entirely.
+    this.depth = 0;
     this.setFamily(family, false);
 
     canvas.tabIndex = 0;
@@ -73,7 +77,13 @@ export class TriangleChart {
       // that redraws the readout from coordinates alone, so the one thing you
       // clicked to find out — which recipe this is — was the thing that got lost.
       const m = this.markerAt(ev);
-      if (m) { this.select(m.coords, m); return; }
+      if (m) {
+        // Going to a marker means going to ITS depth too, not just its shadow.
+        if (this.extraKeys.length) this.depth = this.depthOf(m.coords);
+        this.surface = null;
+        this.select(m.coords, m);
+        return;
+      }
       const c = this.fromEvent(ev);
       if (c) this.select(c);
     };
@@ -135,7 +145,62 @@ export class TriangleChart {
     this.render();
   }
 
+  /**
+   * Move into the fourth vertex.
+   *
+   * The three triangle weights are scaled by (1 - depth) and the remainder goes
+   * to the fourth, so the barycentric coordinates still sum to 1 and the corners
+   * of the drawn triangle stay meaningful at every depth. At depth 0 this is
+   * exactly the base triangle; at depth 1 it is the fourth vertex alone.
+   */
+  setDepth(w) {
+    this.depth = Math.max(0, Math.min(1, w));
+    this.surface = null; // the whole field moves
+    this.select(this.selected);
+  }
+
+  /** Fold the triangle position and the depth into full barycentric coords. */
+  withDepth(triCoords) {
+    if (!this.extraKeys.length) return { ...triCoords };
+    const out = {};
+    const scale = 1 - this.depth;
+    for (const k of this.keys) out[k] = (triCoords[k] ?? 0) * scale;
+    // Any vertices past the fourth share the depth equally; with exactly four
+    // (the only case so far) this is just the fourth vertex.
+    for (const k of this.extraKeys) out[k] = this.depth / this.extraKeys.length;
+    return out;
+  }
+
   /** Every marker currently drawn, in one list, so hit-testing sees all of them. */
+  /**
+   * Project a marker's full coordinates onto the drawn triangle.
+   *
+   * On a tetrahedral basis a recipe has four weights and the chart has three
+   * corners. Renormalising the first three places it where its shadow falls, and
+   * `depthOf` carries how far out of the plane it really sits, so the drawing can
+   * fade a marker that is mostly in the fourth vertex rather than pretend it is
+   * on the face.
+   */
+  triPosition(coords) {
+    let total = 0;
+    for (const k of this.keys) total += Math.max(0, coords[k] ?? 0);
+    if (total <= 0) {
+      const even = {};
+      for (const k of this.keys) even[k] = 1 / 3;
+      return even;
+    }
+    const out = {};
+    for (const k of this.keys) out[k] = Math.max(0, coords[k] ?? 0) / total;
+    return out;
+  }
+
+  depthOf(coords) {
+    if (!this.extraKeys.length) return 0;
+    let d = 0;
+    for (const k of this.extraKeys) d += Math.max(0, coords[k] ?? 0);
+    return Math.min(1, d);
+  }
+
   markers() {
     const out = [];
     if (this.showAnchors) {
@@ -166,7 +231,7 @@ export class TriangleChart {
     let best = null;
     let bestD = 11; // px
     for (const m of this.markers()) {
-      const [mx, my] = this.toXY(m.coords, this.geom);
+      const [mx, my] = this.toXY(this.triPosition(m.coords), this.geom);
       const d = Math.hypot(mx - x, my - y);
       if (d < bestD) { bestD = d; best = m; }
     }
@@ -180,9 +245,13 @@ export class TriangleChart {
    */
   setFamily(family, rerender = true) {
     this.family = family;
-    this.keys = family.keys; // [left, top, right]
+    // Only the first three are drawn as corners; any beyond that are reached
+    // through the depth control. Nothing about the geometry changes.
+    this.keys = family.keys.slice(0, 3); // [left, top, right]
+    this.extraKeys = family.keys.slice(3);
+    this.depth = 0;
     const even = {};
-    for (const k of this.keys) even[k] = 1 / 3;
+    for (const k of family.keys) even[k] = 1 / family.keys.length;
     this.selected = even;
     this.surface = null;
 
@@ -213,12 +282,14 @@ export class TriangleChart {
   }
 
   select(coords, marker = null) {
+    // Renormalise the triangle part only; the depth is set separately and must
+    // survive a click.
     let total = 0;
     for (const k of this.keys) total += Math.max(0, coords[k] ?? 0);
     if (total <= 0) return;
-    const out = {};
-    for (const k of this.keys) out[k] = Math.max(0, coords[k] ?? 0) / total;
-    this.selected = out;
+    const tri = {};
+    for (const k of this.keys) tri[k] = Math.max(0, coords[k] ?? 0) / total;
+    this.selected = this.withDepth(tri);
     // Cleared when you pick anywhere else, so the citation never outlives the
     // point it describes.
     this.selectedMarker = marker;
@@ -303,7 +374,7 @@ export class TriangleChart {
           data[i + 3] = 0;
           continue;
         }
-        const s = scoreAt(c, this.berry, this.dish, this.diet, this.family);
+        const s = scoreAt(this.withDepth(c), this.berry, this.dish, this.diet, this.family);
         const [r, gg, b] = ramp((s - lo) / (hi - lo));
         data[i] = r;
         data[i + 1] = gg;
@@ -451,7 +522,12 @@ export class TriangleChart {
 
     ctx.save();
     for (const m of markers) {
-      const [x, y] = this.toXY(m.coords, g);
+      const [x, y] = this.toXY(this.triPosition(m.coords), g);
+      // How far this recipe sits out of the drawn face, and how close the view
+      // currently is to it. A marker deep in the fourth vertex fades when you
+      // are looking at the base triangle, and sharpens as you travel toward it.
+      const md = this.depthOf(m.coords);
+      const near = 1 - Math.min(1, Math.abs(md - this.depth) * 2.2);
       const hovered = (this.hovered && this.hovered.id === m.id)
         || (this.selectedMarker && this.selectedMarker.id === m.id);
       const rated = m.rating != null;
@@ -469,6 +545,7 @@ export class TriangleChart {
         ctx.arc(x, y, r, 0, Math.PI * 2);
       }
 
+      ctx.globalAlpha = this.extraKeys.length ? 0.25 + 0.75 * near : 1;
       ctx.lineWidth = 3;
       ctx.strokeStyle = surface;
       ctx.stroke();
@@ -479,11 +556,11 @@ export class TriangleChart {
         ctx.fillStyle = ink;
         ctx.fill();
       } else if (rated) {
-        ctx.globalAlpha = 0.45;
+        ctx.globalAlpha *= 0.45;
         ctx.fillStyle = ink;
         ctx.fill();
-        ctx.globalAlpha = 1;
       }
+      ctx.globalAlpha = 1;
     }
     ctx.restore();
   }
@@ -494,7 +571,7 @@ export class TriangleChart {
     for (let i = 0; i <= steps; i++) {
       for (let j = 0; i + j <= steps; j++) {
         const [KL, KT, KR] = this.keys;
-        const c = { [KL]: i / steps, [KT]: j / steps, [KR]: (steps - i - j) / steps };
+        const c = this.withDepth({ [KL]: i / steps, [KT]: j / steps, [KR]: (steps - i - j) / steps });
         const v = scoreAt(c, this.berry, this.dish, this.diet, this.family);
         if (v > best.v) best = { v, c };
       }

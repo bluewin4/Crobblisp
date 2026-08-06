@@ -5,6 +5,8 @@ import { POURED_VERTICES, POURED_KEYS, POURED_FIELDS, hydrationOf } from './pour
 import { pourMorphology } from './poured/morphology.js';
 import { pouredScore, POURED_SCORE_DOMAIN } from './poured/score.js';
 import { referenceScales, setReferenceScales } from './project.js';
+import { makePoint, makeBasis, componentOf } from './space.js';
+import { UNIFIED_FAMILY } from './unified/family.js';
 
 /**
  * The two technique families.
@@ -123,14 +125,43 @@ const POURED = {
   ],
 };
 
-export const FAMILIES = { rubbed: RUBBED, poured: POURED };
+/**
+ * Each family, expressed as a BASIS over the shared recipe space.
+ *
+ * The families were originally two hand-written modules, and the argument for
+ * why they had to be separate lived in a comment. Building them as bases makes
+ * that argument computable: `spansDiscontinuity` is derived from the vertices'
+ * own technique coordinates, and `components` reports how many genuinely
+ * disconnected regions a family covers.
+ *
+ * What it says, once switchable dimensions are excluded from the component test:
+ * there is ONE region, and the two families are separated by the empirical GAP in
+ * the liquid axis (82-94), not by a technique wall. The fat-state wall this model
+ * argued for in SOURCES §11.2 was over-stated — see space.js.
+ */
+for (const family of [RUBBED, POURED, UNIFIED_FAMILY]) {
+  family.basis = makeBasis({
+    key: family.key,
+    label: family.label,
+    points: family.keys.map((k) => ({
+      key: k,
+      label: family.vertices[k].label,
+      point: makePoint({ ...family.vertices[k].ingredients, ...family.vertices[k].technique }),
+    })),
+  });
+  family.components = [
+    ...new Set(family.basis.points.map((p) => componentOf(p.point))),
+  ];
+}
+
+export const FAMILIES = { rubbed: RUBBED, poured: POURED, unified: UNIFIED_FAMILY };
 
 // Projection scales are taken over EVERY family's vertices, so that residuals
 // from different triangles are in the same units and can be compared to decide
 // which one a recipe belongs to. Installed here because this is the only module
 // that knows the full set. See project.js.
 setReferenceScales(referenceScales(Object.values(FAMILIES)));
-export const FAMILY_KEYS = ['rubbed', 'poured'];
+export const FAMILY_KEYS = ['rubbed', 'poured', 'unified'];
 export const DEFAULT_FAMILY = RUBBED;
 
 export function getFamily(key) {

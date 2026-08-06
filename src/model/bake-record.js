@@ -78,8 +78,11 @@ const RUBBED_OBSERVATIONS = [
 const POURED_OBSERVATIONS = [
   { key: 'lid-crisp', label: 'Thin crisp sugary lid on top', component: 'lid', polarity: 'good' },
   { key: 'lid-pale', label: 'Top stayed pale or soft', component: 'lid', polarity: 'bad' },
-  { key: 'inverted', label: 'Batter rose up through the fruit', component: 'inversion', polarity: 'good' },
-  { key: 'stayed-under', label: 'Batter stayed under the fruit', component: 'inversion', polarity: 'bad' },
+  // Inversion is no longer its own score term — it is a CAUSE, and scoring it
+  // beside its own effects counted one mechanism three times. These observations
+  // therefore test `lid`, the effect inversion has on the top surface.
+  { key: 'inverted', label: 'Batter rose up through the fruit', component: 'lid', polarity: 'good' },
+  { key: 'stayed-under', label: 'Batter stayed under the fruit', component: 'lid', polarity: 'bad' },
   { key: 'gummy-centre', label: 'Gummy or raw in the middle', component: 'set', polarity: 'bad' },
   { key: 'set-through', label: 'Cooked through and tender', component: 'set', polarity: 'good' },
   { key: 'batter-drowned', label: 'Batter went pasty against the fruit', component: 'dilution', polarity: 'bad' },

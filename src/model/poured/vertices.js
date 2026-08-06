@@ -93,6 +93,7 @@ export const CONDENSED_MILK = { sugar: 0.54, water: 0.27, fat: 0.08 };
 export const POURED_VERTICES = {
   batter: {
     key: 'batter',
+    technique: { fatState: 'melted', assembly: 'under-fruit' },
     label: 'Batter cobbler',
     short: 'Batter',
     blurb:
@@ -133,6 +134,10 @@ export const POURED_VERTICES = {
 
   sonker: {
     key: 'sonker',
+    // NOT under-fruit. The fruit is baked first and the batter goes on top, so
+    // this vertex sits in a different component from the other two — which is
+    // the seam in the poured surface, now a structural fact rather than a note.
+    technique: { fatState: 'melted', assembly: 'over-prebaked' },
     label: 'Sonker',
     short: 'Sonker',
     blurb:
@@ -183,6 +188,7 @@ export const POURED_VERTICES = {
 
   cake: {
     key: 'cake',
+    technique: { fatState: 'melted', assembly: 'under-fruit' },
     label: 'Pudding cake',
     short: 'Pudding cake',
     blurb:

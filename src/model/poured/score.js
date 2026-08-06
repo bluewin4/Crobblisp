@@ -6,6 +6,37 @@ import { hydrationOf } from './vertices.js';
  * Quality surface for the poured family.
  *
  * ---------------------------------------------------------------------------
+ * FIVE TERMS COLLAPSED TO THREE, BECAUSE THREE OF THEM WERE ONE TERM
+ *
+ * This model first scored `lid`, `inversion`, `dilution`, `set` and `lift`.
+ * Measuring the surface exposed two defects that between them explain why it
+ * looked so flat: a plane fitted the whole poured surface with R^2 = 0.85,
+ * against 0.22 for the rubbed one. A triangle asserts two independent axes; this
+ * one was delivering about one.
+ *
+ *   1. `lid`, `inversion` and `dilution` correlated at 0.94 to 0.98. They are
+ *      not three measurements. INVERSION IS A CAUSE — it determines where the
+ *      batter ends up — and the other two are its EFFECTS on the top surface and
+ *      on the fruit interface. Scoring the cause alongside both effects counted
+ *      one mechanism three times, at a combined weight of 2.5 out of 4.8.
+ *
+ *      The standalone `inversion` term is therefore gone. The effects remain,
+ *      because "how well did the top brown" and "did the underside go to paste"
+ *      are genuinely different questions about different surfaces.
+ *
+ *   2. `lift` was near-constant: it ranged 0.80 to 0.86 across the entire
+ *      triangle, a standard deviation of 0.016. Its WEIGHT varied — that is how
+ *      the sonker's deliberate flatness was excused — but a term whose value
+ *      does not move is close to a no-op in a geometric mean, contributing a
+ *      constant factor and no discrimination. If flat-versus-risen matters it
+ *      belongs in the value, and there is no data here to calibrate one, so it
+ *      is removed rather than left as decoration.
+ *
+ * This is the same defect this project has caught twice before, in a new place:
+ * a term that looks like evidence but is a restatement of another term.
+ * ---------------------------------------------------------------------------
+ *
+ * ---------------------------------------------------------------------------
  * READ THIS BEFORE COMPARING THESE NUMBERS TO THE RUBBED FAMILY'S. YOU CANNOT.
  *
  * The rubbed surface is calibrated. Eight surveyed recipes carrying 4.5 stars or
@@ -127,40 +158,7 @@ export function pouredScore({
   );
   const set = 1 - gumminess;
 
-  // 3. LIFT, weighted by whether the point is trying to rise at all.
-  //
-  //    The sonker is not. "It doesn't rise much, it's designed to stay flat" —
-  //    the source says so in as many words. Weighting lift flat across the
-  //    triangle would score that corner as deficient for achieving its own
-  //    stated goal, which is the exact error this project already made twice
-  //    (the max(crunch, spring) texture axis, and the invented awkward band).
-  //    The weight therefore scales with the vertex's own oven expansion.
-  const lift = clamp01(0.35 + 0.45 * leavenN + 0.2 * eggN) * dietMods.springFactor;
-  const liftWeight = clamp01((physical.ovenExpansion - 1) / 0.8);
-
-  // 4. DOES THE ASSEMBLY WORK? Asked of BOTH assemblies, which is a correction.
-  //
-  //    This term used to score inversion only, and was weighted to ZERO where the
-  //    fruit is pre-baked — on the reasoning that a sonker is not a failed batter
-  //    cobbler and should not be marked down for declining a technique it never
-  //    attempts. That reasoning is right and the mechanism was wrong.
-  //
-  //    In a weighted geometric mean, deleting a term is not neutral. The term's
-  //    value at an inverting point is ~0.89, well ABOVE the overall score, so
-  //    removing it pulls the mean DOWN. The sonker was being penalised for
-  //    declining inversion by the very device meant to excuse it — a 0.15 cliff
-  //    at the pre-bake boundary, visible as a hard vertical edge on the surface.
-  //
-  //    The fix is to ask the question the criterion was always about: did the
-  //    chosen assembly do its job? Pouring batter onto hot bubbling fruit is a
-  //    reliable technique on its own terms — a surveyed sonker describes the
-  //    batter as beginning "to cook even before you return it to the oven" — so
-  //    it scores well without needing to invert.
-  const inversionQuality = morph.prebake
-    ? 0.85
-    : clamp01(0.45 + 0.55 * morph.inversion);
-  const inversionWeight = 0.7;
-
+  // 3. THERE IS NO THIRD AND FOURTH TERM ANY MORE. See the note below.
   // --- Defects -------------------------------------------------------------
 
   // DROWNED. Batter thinned into paste at the fruit interface.
@@ -188,24 +186,12 @@ export function pouredScore({
     lid: {
       value: lid, weight: 1.0, kind: 'positive',
       label: 'The lid',
-      detail: 'Thin crackling sugar-and-butter sheet on top. The signature of this family — sugar runs 3-5x a biscuit cobbler and sets as a structural phase.',
+      detail: 'Thin crackling sugar-and-butter sheet on top. The signature of this family — sugar runs 3-5x a biscuit cobbler and sets as a structural phase. Scaled by how much of the finished top is batter rather than exposed fruit.',
     },
     set: {
       value: set, weight: 1.3, kind: 'defect', risk: gumminess,
       label: 'Cooked through',
       detail: 'Not gummy. The characteristic failure of a poured batter, and the reason inversion and pre-baking exist as techniques.',
-    },
-    lift: {
-      value: lift, weight: liftWeight, kind: 'positive',
-      label: 'Lift',
-      detail: 'Risen rather than leathery. Weighted by how much the point is trying to rise — a sonker is designed to stay flat and is not marked down for it.',
-    },
-    inversion: {
-      value: inversionQuality, weight: inversionWeight, kind: 'positive',
-      label: morph.prebake ? 'Assembly' : 'Inversion',
-      detail: morph.prebake
-        ? 'Batter poured onto hot bubbling fruit sets on contact. A reliable assembly judged on its own terms, not marked down for declining to invert.'
-        : 'Batter rising through the fruit to finish on top. The whole point of pouring the layers in this order.',
     },
     dilution: {
       value: 1 - drowned, weight: 0.8, kind: 'defect', risk: drowned,
@@ -220,7 +206,6 @@ export function pouredScore({
     overall,
     lid,
     set,
-    lift,
     inversion: morph.inversion,
     components,
     diagnostics: {

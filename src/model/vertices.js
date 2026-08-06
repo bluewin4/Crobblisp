@@ -67,6 +67,10 @@ export const INGREDIENT_FIELDS = [
 export const VERTICES = {
   crumble: {
     key: 'crumble',
+    // Technique coordinates. Discrete, so they are never interpolated — see
+    // space.js. All three rubbed vertices agree, which is exactly what makes
+    // them one family rather than three.
+    technique: { fatState: 'cold', assembly: 'on-top' },
     label: 'Crumble',
     blurb: 'Cold butter rubbed into flour and sugar. No liquid, no leavening.',
     ingredients: {
@@ -100,6 +104,10 @@ export const VERTICES = {
 
   crisp: {
     key: 'crisp',
+    // Technique coordinates. Discrete, so they are never interpolated — see
+    // space.js. All three rubbed vertices agree, which is exactly what makes
+    // them one family rather than three.
+    technique: { fatState: 'cold', assembly: 'on-top' },
     label: 'Crisp',
     blurb: 'A crumble with rolled oats standing in for two fifths of the flour.',
     ingredients: {
@@ -132,6 +140,10 @@ export const VERTICES = {
 
   cobbler: {
     key: 'cobbler',
+    // Technique coordinates. Discrete, so they are never interpolated — see
+    // space.js. All three rubbed vertices agree, which is exactly what makes
+    // them one family rather than three.
+    technique: { fatState: 'cold', assembly: 'on-top' },
     label: 'Cobbler',
     blurb: 'Buttermilk drop biscuit — cold butter cut in, dropped in mounds.',
     ingredients: {

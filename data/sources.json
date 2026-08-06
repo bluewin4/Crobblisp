@@ -1,10 +1,10 @@
 {
-  "_readme": "Raw survey records. VERBATIM LINES ARE THE SOURCE OF TRUTH — every figure in sources.csv is regenerated from these by scripts/build-dataset.mjs, so any disputed number traces to the line it came from and the factor that converted it. Do not edit the CSV by hand.",
+  "_readme": "Raw survey records. VERBATIM LINES ARE THE SOURCE OF TRUTH \u2014 every figure in sources.csv is regenerated from these by scripts/build-dataset.mjs, so any disputed number traces to the line it came from and the factor that converted it. Do not edit the CSV by hand.",
   "_caveat": "Nothing here was read from a raw page. Every retrieval passed through a summarising layer that was independently caught fabricating a data point, corrupting arithmetic, and conflating two recipes. Treat quotations as needing re-verification.",
   "_tiers": {
     "T1": "page fetched, structured ingredient list returned",
     "T2": "mirror, reprint or licensee edition",
-    "T3": "never fetched — search-result summary only",
+    "T3": "never fetched \u2014 search-result summary only",
     "T4": "book transcription quoted by a third party"
   },
   "records": [
@@ -69,8 +69,8 @@
         "prebake": false
       },
       "flags": [
-        "SELF-RAISING FLOUR — contains a leavener",
-        "SALTED butter — its salt is real but unquantifiable",
+        "SELF-RAISING FLOUR \u2014 contains a leavener",
+        "SALTED butter \u2014 its salt is real but unquantifiable",
         "almonds are 63% of flour weight"
       ],
       "notes": "Contradicts the widely-circulated Delia 'basic crumble' on compaction: here 'press it down quite firmly all over; the more tightly it is packed together the crisper it will be'.",
@@ -120,7 +120,7 @@
         "prebake": false
       },
       "excluded": true,
-      "exclusionReason": "Rests entirely on an AI-generated SEO farm cluster. Never verified against Delia. Was cited as a headline finding in an early pass — that was the single weakest citation in the survey.",
+      "exclusionReason": "Rests entirely on an AI-generated SEO farm cluster. Never verified against Delia. Was cited as a headline finding in an early pass \u2014 that was the single weakest citation in the survey.",
       "quotes": [
         "The crystals need to stay whole for the crunch",
         "A loose crumble stays crisp"
@@ -187,7 +187,7 @@
         "prebake": false
       },
       "flags": [
-        "OVEN TEMPERATURE NEVER RECOVERED — contributes to the time median but not the temperature median"
+        "OVEN TEMPERATURE NEVER RECOVERED \u2014 contributes to the time median but not the temperature median"
       ],
       "notes": "Uses 'sandy' as a POSITIVE processor target, directly against Cloake's use of it as a defect. The survey concluded sandy was a defect word on Cloake's authority without weighing this.",
       "quotes": [
@@ -243,7 +243,7 @@
         "prebake": false
       },
       "flags": [
-        "SUSPECT — 200 g of topping over 750 cm2 for 8 people is 25 g per person, under a third of every other source"
+        "SUSPECT \u2014 200 g of topping over 750 cm2 for 8 people is 25 g per person, under a third of every other source"
       ],
       "notes": "The single most influential row in the load range: it alone stretches fruit:topping from ~4.6 to 7.5 and load from 0.95 down to 0.267. Never checked against the possibility of a publishing error. If wrong, the '11x spread' headline shrinks materially."
     },
@@ -305,7 +305,7 @@
         "restMin": null,
         "prebake": true
       },
-      "notes": "Richest texture vocabulary in the corpus. The defect quote 'watery and soggy' is from a COMMENTER, not the author — it was counted in the defect tally as if it were recipe text and should be down-weighted.",
+      "notes": "Richest texture vocabulary in the corpus. The defect quote 'watery and soggy' is from a COMMENTER, not the author \u2014 it was counted in the defect tally as if it were recipe text and should be down-weighted.",
       "quotes": [
         "nice crunchy lumpy bits once baked",
         "pebbly texture, which crisps up beautifully",
@@ -378,7 +378,7 @@
         "restMin": 45,
         "prebake": true
       },
-      "notes": "Source of the '5 to 1' filling-to-topping doctrine. ATK never states whether that is by weight or volume, raw or baked — the reading that it is raw mass is reconstruction from their own numbers (1814/393 = 4.62), not their statement. Only source to specify salt in BOTH topping and filling.",
+      "notes": "Source of the '5 to 1' filling-to-topping doctrine. ATK never states whether that is by weight or volume, raw or baked \u2014 the reading that it is raw mass is reconstruction from their own numbers (1814/393 = 4.62), not their statement. Only source to specify salt in BOTH topping and filling.",
       "quotes": [
         "about 5 to 1",
         "clumped nicely",
@@ -452,7 +452,7 @@
         "prebake": false
       },
       "flags": [
-        "FRUIT QUANTITY INTERNALLY CONTRADICTORY — '7 cups' and '2 1/2 to 3 pounds' cannot both hold",
+        "FRUIT QUANTITY INTERNALLY CONTRADICTORY \u2014 '7 cups' and '2 1/2 to 3 pounds' cannot both hold",
         "only source using shortening"
       ],
       "notes": "Reporting butter alone (49 normalised) made this look like the leanest topping in the set; counting total fat it is 71, dead on the median. Also specifies QUICK oats while ATK's own Kids recipe forbids them.",
@@ -685,7 +685,7 @@
         "prebake": false
       },
       "flags": [
-        "NO SALT — surprising for this author; possible extraction failure, unverified"
+        "NO SALT \u2014 surprising for this author; possible extraction failure, unverified"
       ],
       "notes": "Oats stirred in AFTER the butter is cut in, and the only source giving a reason. Also the only source attributing crunch to butter temperature from the opposite direction to ATK.",
       "quotes": [
@@ -838,13 +838,13 @@
         "prebake": null
       },
       "excluded": true,
-      "exclusionReason": "NO OATS AT ALL — excluded from the oat-bearing medians, but recorded because it is the most important counterexample in the project.",
+      "exclusionReason": "NO OATS AT ALL \u2014 excluded from the oat-bearing medians, but recorded because it is the most important counterexample in the project.",
       "flags": [
         "oat fraction 0",
         "won a blind three-way bake-off",
         "every normalised figure sits outside the range of all 16 oat-bearing crisps"
       ],
-      "notes": "Butter 145, sugar 165, nuts 100 per 100 flour. Together with three Chez Panisse formulas and ATK's own oat-free Fruit Crisp, this is one of five canonical 'crisps' with no oats. The defensible reading: a crisp is a rubbed dry topping over fruit, and oats are one of two structural fillers — the other being nuts."
+      "notes": "Butter 145, sugar 165, nuts 100 per 100 flour. Together with three Chez Panisse formulas and ATK's own oat-free Fruit Crisp, this is one of five canonical 'crisps' with no oats. The defensible reading: a crisp is a rubbed dry topping over fruit, and oats are one of two structural fillers \u2014 the other being nuts."
     },
     {
       "id": "cobbler-atk-peach",
@@ -918,7 +918,7 @@
         "restMin": 20,
         "prebake": true
       },
-      "notes": "ATK gives NO rationale for pre-baking the filling, only a visual cue. The biscuit-bottom reasoning belongs to King Arthur, not ATK — an attribution this project got wrong and has corrected.",
+      "notes": "ATK gives NO rationale for pre-baking the filling, only a visual cue. The biscuit-bottom reasoning belongs to King Arthur, not ATK \u2014 an attribution this project got wrong and has corrected.",
       "quotes": [
         "mixture resembles coarse meal",
         "biscuits will be tough",
@@ -996,10 +996,10 @@
       "flags": [
         "leavening and salt are inside a proprietary blend and cannot be separated",
         "ONLY source specifying softened butter",
-        "ONLY source giving an internal temperature (212 F) — and it is a filling-boiling cue, not a crumb cue",
+        "ONLY source giving an internal temperature (212 F) \u2014 and it is a filling-boiling cue, not a crumb cue",
         "LEAVENING IMPUTED at 5.5 g per 100 g flour, the conventional self-rising level. The blend's actual composition is proprietary. Without this the model sees an unleavened cobbler and scores its interior at 0.09, which is an artefact."
       ],
-      "notes": "THE STRONGEST CROSS-CHECK IN THE PROJECT. King Arthur states 9 mounds x 50 g = 450 g of dough; the independent ingredient sum gives 443 g — 1.6% agreement. This validates the topping-weight methodology across the whole corpus. It is also the source of the biscuit-bottom rationale for pre-baking.",
+      "notes": "THE STRONGEST CROSS-CHECK IN THE PROJECT. King Arthur states 9 mounds x 50 g = 450 g of dough; the independent ingredient sum gives 443 g \u2014 1.6% agreement. This validates the topping-weight methodology across the whole corpus. It is also the source of the biscuit-bottom rationale for pre-baking.",
       "quotes": [
         "runny filling and gummy biscuits",
         "light, tender biscuits"
@@ -1162,7 +1162,7 @@
         "HIGHEST butter of any butter-containing sweet cobbler topping",
         "Page renders five solid stars with NO count. n=1. Never record as 5 stars / 4 comments."
       ],
-      "notes": "Lists 'dense and cakier' as a FAILURE while Dorie names cakey as the GOAL. The two sit at opposite ends of the fat axis (68.2 vs 0.0 butter), which is why cakey must be conditioned on fat rather than scored globally. Also the clearest steam-venting statement in the corpus — though the mechanism it asserts is not supported by any food-science source.",
+      "notes": "Lists 'dense and cakier' as a FAILURE while Dorie names cakey as the GOAL. The two sit at opposite ends of the fat axis (68.2 vs 0.0 butter), which is why cakey must be conditioned on fat rather than scored globally. Also the clearest steam-venting statement in the corpus \u2014 though the mechanism it asserts is not supported by any food-science source.",
       "quotes": [
         "soft on the inside and crispy on the outside",
         "light and pillowy with a deliciously crunchy crust",
@@ -1255,7 +1255,7 @@
       "flags": [
         "NO BUTTER AT ALL",
         "highest hydration in the cobbler corpus",
-        "Substack — no rating system."
+        "Substack \u2014 no rating system."
       ],
       "notes": "Names cakey as the deliberate target, and explains why: no butter means no flakiness. Her soda-to-buttermilk of 0.0100 is computed on buttermilk alone; against TOTAL liquid she is at 0.00335, the lowest alkalinity per unit dough in the corpus, because 238 g of heavy cream is essentially non-acidic and does not participate in neutralisation. This is the clearest case where the two denominators disagree.",
       "quotes": [
@@ -1340,7 +1340,7 @@
         "prebake": true
       },
       "excluded": true,
-      "exclusionReason": "PROBABLY AI-GENERATED OR CONTENT FARM. 2025 date, generic byline, SEO-shaped title, interchangeable frozen/fresh/canned ingredient line, and a formula that would barely cohere — 113.6 g butter against only 80 g milk on 187.5 g flour.",
+      "exclusionReason": "PROBABLY AI-GENERATED OR CONTENT FARM. 2025 date, generic byline, SEO-shaped title, interchangeable frozen/fresh/canned ingredient line, and a formula that would barely cohere \u2014 113.6 g butter against only 80 g milk on 187.5 g flour.",
       "flags": [
         "entered the corpus under a FALSE 'Southern Living' association"
       ],
@@ -1393,10 +1393,10 @@
         "prebake": false
       },
       "flags": [
-        "CONTAINS BAKING POWDER — compared directly against unleavened toppings",
+        "CONTAINS BAKING POWDER \u2014 compared directly against unleavened toppings",
         "lowest butter figure in the whole crumble survey (33.3)"
       ],
-      "notes": "Single-source blog transcription of a book. The same page carried five further crumble formulas that were collected and silently dropped from the survey — a curation decision that moved the numbers."
+      "notes": "Single-source blog transcription of a book. The same page carried five further crumble formulas that were collected and silently dropped from the survey \u2014 a curation decision that moved the numbers."
     },
     {
       "id": "crumble-nigel-slater",
@@ -1488,7 +1488,7 @@
         "restMin": null,
         "prebake": null
       },
-      "notes": "Cloake endorses Nigella's freezer trick — chilling the rubbed mixture produced a topping 'studded with a few more lumps and bumps'.",
+      "notes": "Cloake endorses Nigella's freezer trick \u2014 chilling the rubbed mixture produced a topping 'studded with a few more lumps and bumps'.",
       "quotes": [
         "resembles 'porridge oats'",
         "more gratifyingly nubbly crumble"
@@ -1552,7 +1552,7 @@
       "exclusionReason": "The recipe does not add up: as written the topping makes 187.5 g but the method directs 75 g across each of 4 ramekins = 300 g, a 60% shortfall. Every derived figure inherits that ambiguity, and the ramekin area is the weakest geometric inference in the survey.",
       "flags": [
         "CONTAINS BAKING POWDER",
-        "individual ramekin — a different form factor from a dish"
+        "individual ramekin \u2014 a different form factor from a dish"
       ],
       "quotes": [
         "a mixture like coarse sand"
@@ -1618,9 +1618,9 @@
         "prebake": true
       },
       "flags": [
-        "sugar recorded as 45 g in the ratio pass and 58 g in the scale pass — reconciled here to 58 g including the heaped tablespoon"
+        "sugar recorded as 45 g in the ratio pass and 58 g in the scale pass \u2014 reconciled here to 58 g including the heaped tablespoon"
       ],
-      "notes": "Two Nigella recipes on the same official site share identical flour and butter (100/50) but differ in leavening — Jumbleberry has baking powder, this has none. Same author, incompatible base formula.",
+      "notes": "Two Nigella recipes on the same official site share identical flour and butter (100/50) but differ in leavening \u2014 Jumbleberry has baking powder, this has none. Same author, incompatible base formula.",
       "quotes": [
         "rubbly meal or porridge oats",
         "the fruit will be soft and the crumble topping golden on top"
@@ -1667,7 +1667,7 @@
         "prebake": null
       },
       "flags": [
-        "Cloake ALTERED this recipe before testing — she dropped Norwak's 6 tbsp water, 75 g sugar and ground ginger"
+        "Cloake ALTERED this recipe before testing \u2014 she dropped Norwak's 6 tbsp water, 75 g sugar and ground ginger"
       ],
       "notes": "The source of the survey's 'sandy is a defect' finding: Cloake rejected Norwak's fine soft brown sugar because 'the fine texture makes the finished crumble topping a little sandy'. BBC Good Food uses sandy as a POSITIVE target, so the term is contested.",
       "quotes": [
@@ -1724,7 +1724,7 @@
       },
       "flags": [
         "ONLY room-temperature-butter British recipe in the survey",
-        "heaviest topping load (1.49 g/cm2) AND lowest fruit:topping (0.67) AND coolest bake — three unusual traits in ONE recipe, counted as three independent signals across three tables",
+        "heaviest topping load (1.49 g/cm2) AND lowest fruit:topping (0.67) AND coolest bake \u2014 three unusual traits in ONE recipe, counted as three independent signals across three tables",
         "primary page almost certainly dead; BBC Food retired most recipes around 2016"
       ],
       "notes": "675 g of topping for 450 g of fruit in a 4-portion dish is 169 g of raw topping per person. Reported straight for want of grounds to correct it, but flagged as suspicious."
@@ -1782,7 +1782,7 @@
       },
       "flags": [
         "LARGEST SAMPLE IN THE ENTIRE SURVEY (6,276 ratings) and the LOWEST RATING IN IT (3.0)",
-        "internally contradictory oven spec: states '200C (180C fan, Gas 4)' — Gas 4 is 180C, not 200C"
+        "internally contradictory oven spec: states '200C (180C fan, Gas 4)' \u2014 Gas 4 is 180C, not 200C"
       ],
       "notes": "High popularity, low specification: no dish size, no salt, a self-contradicting temperature. Its 3.0 rating across 6,276 votes is the single most-sampled quality signal available and it is mediocre.",
       "quotes": [
@@ -1842,7 +1842,7 @@
         "prebake": null
       },
       "excluded": true,
-      "exclusionReason": "NOT A FRUIT CRUMBLE — a cheesecake garnish, baked separately. It nevertheless supplied the single quantified salt figure used for the British core subset, giving a cheesecake topping disproportionate weight in the salt analysis.",
+      "exclusionReason": "NOT A FRUIT CRUMBLE \u2014 a cheesecake garnish, baked separately. It nevertheless supplied the single quantified salt figure used for the British core subset, giving a cheesecake topping disproportionate weight in the salt analysis.",
       "quotes": [
         "a crumb-like consistency"
       ]
@@ -1901,8 +1901,8 @@
       "excluded": true,
       "exclusionReason": "US crumb pie, not a British crumble. At butter 135.5 it is the extreme outlier that forced two separate medians, and it is simultaneously the LOWEST-RATED source in the survey (3.5 stars, 13 reviews) with no published gram weights.",
       "flags": [
-        "kosher salt converted at a table-salt factor — true figure likely 1.2-1.7, not 2.55, so the survey salt median is biased high",
-        "the fetch attributed its rationale to Martha Stewart on an ATK URL — unresolved, treat attribution as unreliable"
+        "kosher salt converted at a table-salt factor \u2014 true figure likely 1.2-1.7, not 2.55, so the survey salt median is biased high",
+        "the fetch attributed its rationale to Martha Stewart on an ATK URL \u2014 unresolved, treat attribution as unreliable"
       ]
     },
     {
@@ -1963,7 +1963,7 @@
         "prebake": null
       },
       "flags": [
-        "a companion King Arthur page returned CORRUPTED ARITHMETIC — '1,824g butter (4 sticks x 456g)', wrong twice over. Discarded; logged as direct evidence of the retrieval layer's error rate."
+        "a companion King Arthur page returned CORRUPTED ARITHMETIC \u2014 '1,824g butter (4 sticks x 456g)', wrong twice over. Discarded; logged as direct evidence of the retrieval layer's error rate."
       ],
       "quotes": [
         "coarse crumbs"
@@ -2035,7 +2035,7 @@
         "prebake": true
       },
       "excluded": true,
-      "exclusionReason": "The topping is baked ALONE for 30-40 minutes as a granola, stirred every 10, then assembled for a 10-12 minute finish. Its 750 g is a batch yield, not an applied quantity, so its fruit:topping ratio is not comparable — yet it was included in that median anyway.",
+      "exclusionReason": "The topping is baked ALONE for 30-40 minutes as a granola, stirred every 10, then assembled for a 10-12 minute finish. Its 750 g is a batch yield, not an applied quantity, so its fruit:topping ratio is not comparable \u2014 yet it was included in that median anyway.",
       "quotes": [
         "resemble breadcrumbs",
         "golden-brown"
@@ -2164,9 +2164,9 @@
         "prebake": true
       },
       "flags": [
-        "pan is 12-inch, not the 10-inch assumed in an earlier pass — a 12-in skillet tapers, so the floor is ~507 cm2 and the load would rise from 0.704 to 1.014"
+        "pan is 12-inch, not the 10-inch assumed in an earlier pass \u2014 a 12-in skillet tapers, so the floor is ~507 cm2 and the load would rise from 0.704 to 1.014"
       ],
-      "notes": "Apples cooked on the STOVETOP first, 12-14 min. The only source in the corpus explaining why oats are there: Cook's Illustrated replaced some flour with 'chewy rolled oats' — for CHEW, not crunch.",
+      "notes": "Apples cooked on the STOVETOP first, 12-14 min. The only source in the corpus explaining why oats are there: Cook's Illustrated replaced some flour with 'chewy rolled oats' \u2014 for CHEW, not crunch.",
       "quotes": [
         "chewy rolled oats",
         "the 'crisp' was just that",
@@ -2246,10 +2246,10 @@
         "prebake": true
       },
       "flags": [
-        "NO SALT AT ALL, paired with the HIGHEST butter in the crisp corpus (100.2) — an unusual combination for ATK that was reported numerically but never flagged as odd",
+        "NO SALT AT ALL, paired with the HIGHEST butter in the crisp corpus (100.2) \u2014 an unusual combination for ATK that was reported numerically but never flagged as odd",
         "the only scorch mitigation in 16 crisp sources: 'If topping is browning too quickly, loosely cover with foil'"
       ],
-      "notes": "Oats are stirred in AFTER the butter is cut in, then pinched into 'peanut-sized clumps' — one of only two sources where mixing order was captured.",
+      "notes": "Oats are stirred in AFTER the butter is cut in, then pinched into 'peanut-sized clumps' \u2014 one of only two sources where mixing order was captured.",
       "quotes": [
         "coarse crumbs",
         "peanut-sized clumps",
@@ -2311,8 +2311,8 @@
         "prebake": false
       },
       "flags": [
-        "NO SALT in an ATK recipe — surprising; asked twice across two fetches and got the same answer, but verify before trusting",
-        "explicitly forbids quick oats while ATK's own Master recipe calls for them — the publisher contradicts itself"
+        "NO SALT in an ATK recipe \u2014 surprising; asked twice across two fetches and got the same answer, but verify before trusting",
+        "explicitly forbids quick oats while ATK's own Master recipe calls for them \u2014 the publisher contradicts itself"
       ],
       "quotes": [
         "hearty but not too tough or chewy",
@@ -2395,7 +2395,7 @@
         "prebake": false
       },
       "flags": [
-        "POSSIBLY NOT INDEPENDENT of Martha Stewart — both carry the distinctive line '1/2 cup plus 2 tablespoons granulated sugar, divided', the same structure, cold cubed butter and old-fashioned oats. They split the divided sugar differently, which is exactly why they land at the two EXTREMES of the sugar range (141.4 and 42.6). If they share a lineage they are one data point, not two."
+        "POSSIBLY NOT INDEPENDENT of Martha Stewart \u2014 both carry the distinctive line '1/2 cup plus 2 tablespoons granulated sugar, divided', the same structure, cold cubed butter and old-fashioned oats. They split the divided sugar differently, which is exactly why they land at the two EXTREMES of the sugar range (141.4 and 42.6). If they share a lineage they are one data point, not two."
       ],
       "quotes": [
         "crispy, buttery oat-pecan streusel",
@@ -2469,9 +2469,9 @@
         "prebake": false
       },
       "flags": [
-        "OVAL dish — the only non-rectangular pan in the survey; treated as an ellipse (638.5 cm2). As a rectangle it is 813 cm2 and the load falls from 1.279 to 1.005",
+        "OVAL dish \u2014 the only non-rectangular pan in the survey; treated as an ellipse (638.5 cm2). As a rectangle it is 813 cm2 and the load falls from 1.279 to 1.005",
         "kosher salt converted at a table-salt factor; if Diamond Crystal her salt halves",
-        "SHE REUSES THIS TOPPING across at least three published recipes — 'Ina Garten' is one formula, not evidence of convergence"
+        "SHE REUSES THIS TOPPING across at least three published recipes \u2014 'Ina Garten' is one formula, not evidence of convergence"
       ]
     },
     {
@@ -2532,7 +2532,7 @@
         "prebake": false
       },
       "flags": [
-        "LARGEST review count of any crisp (854) — and simultaneously the LOWEST fruit:topping in the corpus (1.73), i.e. the most topping-heavy formula surveyed",
+        "LARGEST review count of any crisp (854) \u2014 and simultaneously the LOWEST fruit:topping in the corpus (1.73), i.e. the most topping-heavy formula surveyed",
         "rating confirmed by computing from the page's own embedded value: AverageRating 0.912412 on a 0-1 scale x5 = 4.562 -> displays 4.6"
       ],
       "notes": "The most publicly validated crisp formula in the survey sits at the OPPOSITE end from ATK's 5:1 filling-to-topping doctrine.",
@@ -2608,7 +2608,7 @@
         "prebake": false
       },
       "flags": [
-        "LONGEST bake in the crisp corpus by a wide margin — 60 to 90 minutes at only 350F, a 50% window, unusually loose for a 5.0-rated recipe"
+        "LONGEST bake in the crisp corpus by a wide margin \u2014 60 to 90 minutes at only 350F, a 50% window, unusually loose for a 5.0-rated recipe"
       ],
       "notes": "Argues for melted butter directly against Betty Crocker and Sally's, who argue for cold. The corpus does not agree with itself on this.",
       "quotes": [
@@ -2682,7 +2682,7 @@
         "prebake": false
       },
       "flags": [
-        "ENTIRELY SECONDARY — epicurious.com blocked; no figure confirmed against Bon Appetit or Epicurious themselves",
+        "ENTIRELY SECONDARY \u2014 epicurious.com blocked; no figure confirmed against Bon Appetit or Epicurious themselves",
         "the mirror states brown sugar as 100 g; the project factor gives 106.5, a 6.5 g discrepancy left unreconciled",
         "the blogger notes her dish 'was a bit bigger' than 8x8, so her executed load differs from the published one"
       ]
@@ -2754,7 +2754,7 @@
         "prebake": false
       },
       "flags": [
-        "the ONLY source in the crisp corpus giving no pan dimensions at all — capacity only, so excluded from the load median",
+        "the ONLY source in the crisp corpus giving no pan dimensions at all \u2014 capacity only, so excluded from the load median",
         "the only source where sugar is 100% white (turbinado)",
         "framed as a BREAKFAST dish, not a dessert, which may explain the low sugar and the smallest topping in the set"
       ],
@@ -2831,7 +2831,7 @@
         "prebake": false
       },
       "flags": [
-        "marthastewart.com blocked — entirely reprint-sourced, and the two reprints DISAGREE on pan and bake time",
+        "marthastewart.com blocked \u2014 entirely reprint-sourced, and the two reprints DISAGREE on pan and bake time",
         "the method text is a paraphrase of a paraphrase",
         "see the Once Upon a Chef lineage flag: these two may be one recipe, not two"
       ]
@@ -2903,7 +2903,7 @@
         "prebake": false
       },
       "excluded": true,
-      "exclusionReason": "NO OATS — excluded from the oat-bearing medians, but it is ATK's own crisp and it states outright that the ideal crisp topping is nuts and flour. One of five canonical oat-free 'crisps'.",
+      "exclusionReason": "NO OATS \u2014 excluded from the oat-bearing medians, but it is ATK's own crisp and it states outright that the ideal crisp topping is nuts and flour. One of five canonical oat-free 'crisps'.",
       "flags": [
         "reverses ATK's own stage direction: bakes at 350F for 40 min then INCREASES to 400F for 5"
       ],
@@ -2973,7 +2973,7 @@
         "prebake": false
       },
       "excluded": true,
-      "exclusionReason": "NO OATS. Sugar at 17.5 per 100 flour is less than half the lowest oat-bearing crisp (Dorie, 36.4) — a strikingly lean, nut-driven topping from the restaurant most associated with the American fruit-dessert revival."
+      "exclusionReason": "NO OATS. Sugar at 17.5 per 100 flour is less than half the lowest oat-bearing crisp (Dorie, 36.4) \u2014 a strikingly lean, nut-driven topping from the restaurant most associated with the American fruit-dessert revival."
     },
     {
       "id": "cobbler-ouac-peach",
@@ -3054,8 +3054,8 @@
       },
       "flags": [
         "HIGHEST-RATED cobbler in the survey (4.91 from 101 ratings)",
-        "at 128 liquid per 100 flour this is a DROP BATTER, not a dough — the headnote calls it a biscuit topping while the method calls it 'the batter'",
-        "only 1 of 240 comments ships in the HTML, behind a Load More — that thread is effectively unreadable"
+        "at 128 liquid per 100 flour this is a DROP BATTER, not a dough \u2014 the headnote calls it a biscuit topping while the method calls it 'the batter'",
+        "only 1 of 240 comments ships in the HTML, behind a Load More \u2014 that thread is effectively unreadable"
       ],
       "quotes": [
         "rich, tender, and flavorful with a hint of tang",
@@ -3139,7 +3139,7 @@
         "prebake": false
       },
       "flags": [
-        "numerically identical to the same author's apple cobbler — one formula, not two"
+        "numerically identical to the same author's apple cobbler \u2014 one formula, not two"
       ],
       "quotes": [
         "leaving gaps lets the bubbling filling caramelize a bit around the biscuits"
@@ -3229,8 +3229,8 @@
         "prebake": false
       },
       "flags": [
-        "the author INVITES doubling the topping — 'there can never be enough biscuit topping, go ahead and double what is suggested below'. Its light load (0.747 g/cm2) is therefore an acknowledged choice, not a neutral data point.",
-        "all 310 comments ship in the HTML — the most readable thread in the survey"
+        "the author INVITES doubling the topping \u2014 'there can never be enough biscuit topping, go ahead and double what is suggested below'. Its light load (0.747 g/cm2) is therefore an acknowledged choice, not a neutral data point.",
+        "all 310 comments ship in the HTML \u2014 the most readable thread in the survey"
       ],
       "notes": "Source of the strongest evidence that 'more topping' is preference rather than defect: 16 of 310 commenters doubled it, none called the published amount an error, and two reported the doubled version was worse.",
       "quotes": [
@@ -3321,8 +3321,8 @@
       "excluded": true,
       "exclusionReason": "Ramekin area (201 cm2) is the single most unreliable geometric inference in the survey and produces the 2.018 g/cm2 outlier that topped the load range. Excluding it moves the cobbler load median only from 0.846 to 0.845 but shrinks the range from 0.626-2.018 to 0.626-1.574.",
       "flags": [
-        "HIGHEST soda load in the corpus (1.33 per 100 flour) with NO dairy acid at all — balanced by Bakewell Cream, so the soda:buttermilk test is inapplicable rather than failed",
-        "the ONLY category-(a) source instructing mounds 'close together' — directly contradicting the steam-venting rationale every other source invokes, and nobody addresses the conflict"
+        "HIGHEST soda load in the corpus (1.33 per 100 flour) with NO dairy acid at all \u2014 balanced by Bakewell Cream, so the soda:buttermilk test is inapplicable rather than failed",
+        "the ONLY category-(a) source instructing mounds 'close together' \u2014 directly contradicting the steam-venting rationale every other source invokes, and nobody addresses the conflict"
       ]
     },
     {
@@ -3410,11 +3410,11 @@
         "prebake": false
       },
       "flags": [
-        "EXCEEDS the soda ceiling at 0.01429 — one of only three sources in the survey to do so, and they fail every candidate ceiling between 0.0089 and 0.0117",
+        "EXCEEDS the soda ceiling at 0.01429 \u2014 one of only three sources in the survey to do so, and they fail every candidate ceiling between 0.0089 and 0.0117",
         "ALMOND FLOUR is 32% of the flour basis and contributes no gluten, so its per-100-flour figures are not commensurable with the wheat recipes",
-        "offers 'buttermilk OR plain yogurt' interchangeably at 140 g — these differ materially in titratable acidity, so the flagged ratio is only defined on the buttermilk reading"
+        "offers 'buttermilk OR plain yogurt' interchangeably at 140 g \u2014 these differ materially in titratable acidity, so the flagged ratio is only defined on the buttermilk reading"
       ],
-      "notes": "The ONLY source in the entire survey that chills the shaped mounds before baking — 30 minutes to an hour — which is a direct mitigation for the spread this model used to penalise heavily.",
+      "notes": "The ONLY source in the entire survey that chills the shaped mounds before baking \u2014 30 minutes to an hour \u2014 which is a direct mitigation for the spread this model used to penalise heavily.",
       "quotes": [
         "juices bubbling between the nicely browned biscuit cobblestones"
       ]
@@ -3504,9 +3504,9 @@
         "prebake": false
       },
       "flags": [
-        "EXCEEDS the soda ceiling at 0.01333 — one of three in the survey"
+        "EXCEEDS the soda ceiling at 0.01333 \u2014 one of three in the survey"
       ],
-      "notes": "Mixes 'until the dry ingredients are just moistened, about 8-10 strokes' — a stroke-count tenderness control found nowhere else."
+      "notes": "Mixes 'until the dry ingredients are just moistened, about 8-10 strokes' \u2014 a stroke-count tenderness control found nowhere else."
     },
     {
       "id": "cobbler-bon-appetit-blueberry",
@@ -3574,8 +3574,8 @@
         "prebake": false
       },
       "flags": [
-        "bonappetit.com blocked — reconstructed entirely from reprints plus one search-returned directions excerpt",
-        "the topping is TORN INTO 'quarter-size crumbles' and scattered, not dropped in mounds — closer to a crumble geometry despite the recipe title"
+        "bonappetit.com blocked \u2014 reconstructed entirely from reprints plus one search-returned directions excerpt",
+        "the topping is TORN INTO 'quarter-size crumbles' and scattered, not dropped in mounds \u2014 closer to a crumble geometry despite the recipe title"
       ]
     },
     {
@@ -3724,7 +3724,7 @@
         "LIGHTEST topping in the cobbler corpus (331 g)",
         "no salt and no soda at all"
       ],
-      "notes": "The only source that says to FLATTEN the mounds slightly — and for the opposite reason to everyone else's spacing advice: to prevent underbaking, not to vent steam. Also gives the clearest etymology in the corpus.",
+      "notes": "The only source that says to FLATTEN the mounds slightly \u2014 and for the opposite reason to everyone else's spacing advice: to prevent underbaking, not to vent steam. Also gives the clearest etymology in the corpus.",
       "quotes": [
         "Individual dollops of biscuit batter create the look of 'cobbles', you know, like a cobbled street - hence Cobbler!",
         "Spread out slightly to avoid overly thick mounds that will underbake"
@@ -3874,7 +3874,7 @@
         "prebake": false
       },
       "flags": [
-        "BATTER COBBLER — poured, fruit sprinkled on top. Excluded from the biscuit medians.",
+        "BATTER COBBLER \u2014 poured, fruit sprinkled on top. Excluded from the biscuit medians.",
         "SUSPICIOUS FRUIT QUANTITY: 283 g of blueberries in a 13x9 gives fruit:topping of 0.33, the lowest in the whole survey. Verify before use.",
         "sugar is understated here: the condensed milk carries roughly 218 g more"
       ],
@@ -3954,10 +3954,10 @@
         "prebake": false
       },
       "flags": [
-        "BATTER poured into the pan with the FRUIT PLACED ON TOP — a self-inverting cake, not a cobbler in the drop-biscuit sense",
+        "BATTER poured into the pan with the FRUIT PLACED ON TOP \u2014 a self-inverting cake, not a cobbler in the drop-biscuit sense",
         "sugar at 165 per 100 flour is 5x the biscuit-cobbler median of 30"
       ],
-      "notes": "The batter is meant to 'rise up and over the fruit as it bakes' — partial dispersion achieved by buoyancy rather than by mixing. This is the closest thing in the corpus to a fruit-dispersion mechanism.",
+      "notes": "The batter is meant to 'rise up and over the fruit as it bakes' \u2014 partial dispersion achieved by buoyancy rather than by mixing. This is the closest thing in the corpus to a fruit-dispersion mechanism.",
       "quotes": [
         "tender biscuits, or soft dumplings",
         "cake topping is a light golden brown"
@@ -4021,7 +4021,7 @@
       "flags": [
         "THE INVERSION IS REAL BUT ITS EXPLANATION IS NOT SOURCED. Butter goes in the pan, batter poured over unstirred, fruit on top unstirred; the layers change places during the bake. Every online account of the physics traces to content farms agreeing with each other and citing nothing."
       ],
-      "notes": "The inversion has a place-name-level trace: one etymology for 'sonker' is a dialect form of 'sinker', because the fruit sinks through the batter. That predates the internet by two centuries. The competing Scots etymology (sonker = grassy knoll) is at least as well supported — do not treat 'sinker' as settled."
+      "notes": "The inversion has a place-name-level trace: one etymology for 'sonker' is a dialect form of 'sinker', because the fruit sinks through the batter. That predates the internet by two centuries. The competing Scots etymology (sonker = grassy knoll) is at least as well supported \u2014 do not treat 'sinker' as settled."
     },
     {
       "id": "sonker-rockford",
@@ -4042,7 +4042,7 @@
           "unit": "cup",
           "ingredient": "self-raising flour",
           "verbatim": "8 1/2 cups self-rising flour, for two pans",
-          "inferredNote": "halved to one pan; SR flour at a generic 125 g/cup — KA's own is ~113, an 11% error bar"
+          "inferredNote": "halved to one pan; SR flour at a generic 125 g/cup \u2014 KA's own is ~113, an 11% error bar"
         },
         {
           "qty": "3/8",
@@ -4065,9 +4065,9 @@
         "prebake": false
       },
       "flags": [
-        "THE DRIEST TOPPING IN THE ENTIRE SURVEY at ~51 parts liquid per 100 flour — and it gets its rollability from VERY LOW FAT (14.5 vs a cobbler median of 45), not from low water. Combined liquid+fat is 65 against a cobbler median around 123.",
+        "THE DRIEST TOPPING IN THE ENTIRE SURVEY at ~51 parts liquid per 100 flour \u2014 and it gets its rollability from VERY LOW FAT (14.5 vs a cobbler median of 45), not from low water. Combined liquid+fat is 65 against a cobbler median around 123.",
         "This record is why the model's claim that rollable pastry lives at 22-35% hydration is wrong: the rolled-pastry sonker sits INSIDE the dough cluster.",
-        "fruit quantity NOT STATED — 'fruit filling of choice'"
+        "fruit quantity NOT STATED \u2014 'fruit filling of choice'"
       ],
       "quotes": [
         "a close cousin to a cobbler, but juicier, more soupy"
@@ -4123,7 +4123,7 @@
           "unit": "g",
           "ingredient": "half-and-half",
           "verbatim": "6 oz cold half-and-half (3/4 cup)",
-          "inferredNote": "6 oz by weight = 170 g; 3/4 cup by volume is ~181 g — a 6% ambiguity the source leaves open"
+          "inferredNote": "6 oz by weight = 170 g; 3/4 cup by volume is ~181 g \u2014 a 6% ambiguity the source leaves open"
         }
       ],
       "fruit": [
@@ -4142,7 +4142,7 @@
         "prebake": true
       },
       "flags": [
-        "THE MILK DIP IS A DELIBERATE LATE-STAGE RE-WETTING — about 1/2 cup poured over at the 40-minute mark, then 15-20 minutes more. It is the exact inverse of steam venting, and any sog-resistance term inherited from the cobbler axis penalises this source for doing the thing it is trying to do."
+        "THE MILK DIP IS A DELIBERATE LATE-STAGE RE-WETTING \u2014 about 1/2 cup poured over at the 40-minute mark, then 15-20 minutes more. It is the exact inverse of steam venting, and any sog-resistance term inherited from the cobbler axis penalises this source for doing the thing it is trying to do."
       ],
       "notes": "Rolled to 1/4 inch and VENTED for steam escape, with strips lining the dish sides. Calls its own dough a 'Sweet Biscuit Dough', not a pastry.",
       "quotes": [
@@ -4218,13 +4218,103 @@
         "prebake": true
       },
       "flags": [
-        "BATTER poured over HOT pre-baked fruit — the fruit is cooked 30 minutes first"
+        "BATTER poured over HOT pre-baked fruit \u2014 the fruit is cooked 30 minutes first"
       ],
       "notes": "The richest sonker texture language in the corpus, and it explicitly rejects the crisp/crumble/biscuit target rather than approximating it.",
       "quotes": [
         "Rather than a crunchy, crumbly top, or even a biscuity top, the batter is more like a pancake",
         "it doesn't rise much, it's designed to stay flat",
         "The fruit really steamed it like a dumpling, while the top baked to golden, buttery perfection"
+      ]
+    },
+    {
+      "id": "pudding-afamilyfeast-blueberry",
+      "corpus": "cobbler-c",
+      "source": "A Family Feast",
+      "title": "Blueberry Pudding Cake",
+      "url": "https://www.afamilyfeast.com/blueberry-pudding-cake/",
+      "tier": "T2",
+      "retrieval": "direct",
+      "ratingStars": 4.2,
+      "ratingCount": 15,
+      "butterState": "melted",
+      "dish": {
+        "label": "8x8 in",
+        "areaCm2": 400
+      },
+      "topping": [
+        {
+          "qty": "1",
+          "unit": "cup",
+          "ingredient": "flour",
+          "verbatim": "1 cup all-purpose flour"
+        },
+        {
+          "qty": "3/4",
+          "unit": "cup",
+          "ingredient": "sugar",
+          "verbatim": "3/4 cup granulated sugar"
+        },
+        {
+          "qty": "1",
+          "unit": "tsp",
+          "ingredient": "baking powder",
+          "verbatim": "1 teaspoon baking powder"
+        },
+        {
+          "qty": "1/2",
+          "unit": "cup",
+          "ingredient": "milk",
+          "verbatim": "1/2 cup whole milk"
+        },
+        {
+          "qty": "3",
+          "unit": "tbsp",
+          "ingredient": "butter",
+          "verbatim": "3 tablespoons melted butter"
+        }
+      ],
+      "fruit": [
+        {
+          "qty": "1",
+          "unit": "pint",
+          "ingredient": "blueberries",
+          "verbatim": "1 pint fresh ripe blueberries"
+        },
+        {
+          "qty": "1/3",
+          "unit": "cup",
+          "ingredient": "sugar",
+          "verbatim": "1/3 cup granulated sugar"
+        },
+        {
+          "qty": "1",
+          "unit": "tbsp",
+          "ingredient": "cornstarch",
+          "verbatim": "1 tablespoon corn starch"
+        },
+        {
+          "qty": "1",
+          "unit": "cup",
+          "ingredient": "water",
+          "verbatim": "1 cup boiling water"
+        }
+      ],
+      "bake": {
+        "ovenC": 177,
+        "minutes": 37.5,
+        "restMin": null,
+        "prebake": false
+      },
+      "flags": [
+        "SELF-SAUCING, and the mechanism is the INVERSE of the batter cobbler: a cup of BOILING WATER is poured over the assembled dish, sinks, and forms a sauce UNDERNEATH while the batter rises. The model has no field for a liquid added on top at assembly, so that cup is invisible to it.",
+        "NO EGG, against 83 parts at the pudding-cake vertex, which is drawn from King Arthur's egg batter. Two recipes both called 'pudding cake' that differ on the single ingredient that defines that vertex.",
+        "FAT 34 per 100 flour \u2014 between the vertex's 23 and the batter cobbler's 88."
+      ],
+      "notes": "Found because the vertex it bears on rests on n=1. It agrees with King Arthur on being lean and sweet, and disagrees completely on egg.",
+      "quotes": [
+        "as it bakes, the hot water sinks to the bottom, while the batter rises to the top - creating a luscious, hot, syrupy blueberry sauce underneath and a sugar-crusted cake on top!",
+        "it rises right to the top edge of an 8x8-inch pan, and once out of the oven, it deflates to about half"
       ]
     }
   ]

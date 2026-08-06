@@ -140,6 +140,89 @@ const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
  * edges the boundary can be enumerated. No optimiser, no iteration limit,
  * nothing that can quietly fail to converge.
  */
+/**
+ * Least-squares projection onto the simplex spanned by ANY number of points.
+ *
+ * Generalised from a hardcoded three-vertex solve, because the clustered basis has
+ * four. The method is exact rather than iterative:
+ *
+ *   1. Solve the unconstrained least-squares fit in the affine subspace the
+ *      points span. That is a (k-1)x(k-1) normal-equation solve.
+ *   2. If every barycentric weight came out non-negative, that is the answer.
+ *   3. Otherwise the minimiser lies on the boundary. The objective is a convex
+ *      quadratic and the domain a simplex, so the minimiser is on some FACET —
+ *      recurse on each facet (drop one vertex) and keep the best.
+ *
+ * Recursion depth is at most k, and the k = 3 path reduces to exactly the
+ * previous behaviour, which the existing tests pin.
+ */
+function fitSimplex(P, t) {
+  const k = P.length;
+  const F = t.length;
+
+  const residualOf = (w) => {
+    let sum = 0;
+    for (let i = 0; i < F; i++) {
+      let v = 0;
+      for (let j = 0; j < k; j++) v += w[j] * P[j][i];
+      sum += (v - t[i]) ** 2;
+    }
+    return Math.sqrt(sum / F);
+  };
+
+  if (k === 1) return { w: [1], residual: residualOf([1]) };
+
+  // Unconstrained fit, parametrised from the last vertex so weights sum to 1.
+  const m = k - 1;
+  const D = [];
+  for (let j = 0; j < m; j++) D.push(P[j].map((v, i) => v - P[k - 1][i]));
+  const b = t.map((v, i) => v - P[k - 1][i]);
+
+  const A = [];
+  const rhs = [];
+  for (let a = 0; a < m; a++) {
+    A.push(D.map((d) => d.reduce((s, v, i) => s + v * D[a][i], 0)));
+    rhs.push(D[a].reduce((s, v, i) => s + v * b[i], 0));
+  }
+
+  // Gaussian elimination with partial pivoting.
+  const M = A.map((row, i) => [...row, rhs[i]]);
+  let singular = false;
+  for (let c = 0; c < m; c++) {
+    let piv = c;
+    for (let r = c + 1; r < m; r++) if (Math.abs(M[r][c]) > Math.abs(M[piv][c])) piv = r;
+    if (Math.abs(M[piv][c]) < 1e-12) { singular = true; break; }
+    [M[c], M[piv]] = [M[piv], M[c]];
+    for (let r = 0; r < m; r++) {
+      if (r === c) continue;
+      const f = M[r][c] / M[c][c];
+      for (let cc = c; cc <= m; cc++) M[r][cc] -= f * M[c][cc];
+    }
+  }
+
+  if (!singular) {
+    const u = M.map((row, i) => row[m] / row[i]);
+    const w = [...u, 1 - u.reduce((s, v) => s + v, 0)];
+    if (w.every((x) => x >= -1e-9)) {
+      const clamped = w.map((x) => Math.max(0, x));
+      return { w: clamped, residual: residualOf(clamped) };
+    }
+  }
+
+  // On the boundary: try every facet.
+  let best = null;
+  for (let drop = 0; drop < k; drop++) {
+    const idx = [];
+    for (let j = 0; j < k; j++) if (j !== drop) idx.push(j);
+    const sub = fitSimplex(idx.map((j) => P[j]), t);
+    const w = new Array(k).fill(0);
+    idx.forEach((j, n) => { w[j] = sub.w[n]; });
+    const r = residualOf(w);
+    if (!best || r < best.residual) best = { w, residual: r };
+  }
+  return best;
+}
+
 export function projectOntoFamily(ingredients, family, scales = SCALES) {
   const { cols, scale } = fitBasis(family, scales);
   const x = vectorOf(ingredients);
@@ -148,54 +231,7 @@ export function projectOntoFamily(ingredients, family, scales = SCALES) {
   const P = cols.map(w);
   const t = w(x);
 
-  const deviations = (bary) =>
-    FIT_FIELDS.map((f, i) => ({
-      field: f,
-      delta: bary[0] * P[0][i] + bary[1] * P[1][i] + bary[2] * P[2][i] - t[i],
-    }));
-
-  const residualOf = (bary) =>
-    Math.sqrt(deviations(bary).reduce((s, d) => s + d.delta ** 2, 0) / FIT_FIELDS.length);
-
-  // Unconstrained fit in the plane, parametrised from the first vertex.
-  const d1 = P[1].map((v, i) => v - P[0][i]);
-  const d2 = P[2].map((v, i) => v - P[0][i]);
-  const b = t.map((v, i) => v - P[0][i]);
-
-  const a11 = dot(d1, d1);
-  const a12 = dot(d1, d2);
-  const a22 = dot(d2, d2);
-  const det = a11 * a22 - a12 * a12;
-
-  let best = null;
-  if (Math.abs(det) > 1e-12) {
-    const b1 = dot(d1, b);
-    const b2 = dot(d2, b);
-    const u = (a22 * b1 - a12 * b2) / det;
-    const v = (a11 * b2 - a12 * b1) / det;
-    const cand = [1 - u - v, u, v];
-    if (cand.every((c) => c >= -1e-9)) {
-      best = cand.map((c) => Math.max(0, c));
-    }
-  }
-
-  if (!best) {
-    // Outside the simplex, so the answer is on the boundary. Three edges and
-    // three corners, all closed-form.
-    const candidates = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-    for (const [i, j] of [[0, 1], [1, 2], [0, 2]]) {
-      const dEdge = P[j].map((v, k) => v - P[i][k]);
-      const bEdge = t.map((v, k) => v - P[i][k]);
-      const denom = dot(dEdge, dEdge);
-      if (denom < 1e-12) continue;
-      const s = Math.min(1, Math.max(0, dot(dEdge, bEdge) / denom));
-      const bary = [0, 0, 0];
-      bary[i] = 1 - s;
-      bary[j] = s;
-      candidates.push(bary);
-    }
-    best = candidates.reduce((lo, c) => (residualOf(c) < residualOf(lo) ? c : lo));
-  }
+  const { w: best, residual } = fitSimplex(P, t);
 
   const coords = {};
   family.keys.forEach((k, i) => { coords[k] = best[i]; });
@@ -205,13 +241,17 @@ export function projectOntoFamily(ingredients, family, scales = SCALES) {
   // sign is what makes the number diagnostic rather than merely large.
   //
   // delta = fitted - actual, so a POSITIVE delta means the recipe sits BELOW
-  // what the triangle can offer. Stated from the recipe's point of view, since
+  // what the simplex can offer. Stated from the recipe's point of view, since
   // that is the direction a reader cares about.
-  const worst = deviations(best)
-    .map((d) => ({ field: d.field, delta: Math.abs(d.delta), direction: d.delta > 0 ? 'below' : 'above' }))
-    .reduce((a, b) => (b.delta > a.delta ? b : a));
+  const worst = FIT_FIELDS
+    .map((f, i) => {
+      let fitted = 0;
+      for (let j = 0; j < P.length; j++) fitted += best[j] * P[j][i];
+      const d = fitted - t[i];
+      return { field: f, delta: Math.abs(d), direction: d > 0 ? 'below' : 'above' };
+    })
+    .reduce((a, bb) => (bb.delta > a.delta ? bb : a));
 
-  const residual = residualOf(best);
   return { coords, residual, worst, ...placement({ residual, worst }) };
 }
 

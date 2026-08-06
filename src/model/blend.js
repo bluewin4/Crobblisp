@@ -6,6 +6,7 @@ import {
 } from './vertices.js';
 import { applyDiet, DEFAULT_DIET } from './diet.js';
 import { DEFAULT_FAMILY } from './families.js';
+import { interpolate } from './space.js';
 
 export { clamp01, clamp } from './blend-util.js';
 
@@ -128,6 +129,12 @@ export function blend(rawCoords, diet = DEFAULT_DIET, family = DEFAULT_FAMILY) {
 
   const oatFraction = ingredients.oats / 100;
 
+  // Constructibility, from the space rather than from a hand-written rule. This
+  // is what used to be enforced by keeping the two families in separate files:
+  // a blend spanning a non-switchable technique boundary, or landing inside a
+  // declared gap, is not a recipe anybody can make.
+  const spatial = family.basis ? interpolate(family.basis, coords) : null;
+
   // Combined lift, in soda-equivalents, for the morphology and score models.
   const leaveningPower =
     ingredients.bakingPowder + SODA_TO_POWDER_EQUIV * ingredients.bakingSoda;
@@ -145,5 +152,8 @@ export function blend(rawCoords, diet = DEFAULT_DIET, family = DEFAULT_FAMILY) {
     oatFraction,
     leaveningPower,
     constraintNotes: notes,
+    technique: spatial?.point ? { fatState: spatial.point.fatState, assembly: spatial.point.assembly } : null,
+    constructible: spatial?.constructible ?? { ok: true, problems: [] },
+    discreteNotes: spatial?.discreteNotes ?? [],
   };
 }

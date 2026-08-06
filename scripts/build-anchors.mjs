@@ -23,6 +23,22 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { FAMILIES } from '../src/model/families.js';
 import { projectOntoFamily, MAX_PLOTTABLE_RESIDUAL, MAX_PLOTTABLE_FIELD, GOOD_RESIDUAL } from '../src/model/project.js';
+import { makePoint, componentOf } from '../src/model/space.js';
+
+/**
+ * Technique coordinates for a surveyed recipe.
+ *
+ * Discrete, so they decide which recipes can be interpolated with which — see
+ * space.js. Fat state comes straight from the corpus's own butterState column;
+ * "softened" and "room temperature" group with melted because they are creamed
+ * or stirred rather than rubbed, which is the distinction that matters.
+ * "unstated" defaults to cold, which is the corpus majority (41 of 59) and is
+ * recorded as an assumption rather than a reading.
+ */
+const FAT_STATE = {
+  cold: 'cold', shortening: 'cold', unstated: 'cold',
+  melted: 'melted', softened: 'melted', 'room temperature': 'melted',
+};
 
 const VERBOSE = process.argv.includes('--verbose');
 
@@ -147,8 +163,22 @@ for (const r of csv) {
     .sort((a, b) => a.residual - b.residual);
   const best = fits[0];
 
+  // Every surveyed recipe becomes a POINT, so any of them can serve as a basis
+  // vertex. This is what makes "interpolate between these two recipes" possible
+  // at all — before, only the six hardcoded vertices were points.
+  const technique = {
+    fatState: FAT_STATE[r.butterState] ?? 'cold',
+    assembly: r.corpus === 'cobbler-c'
+      ? (r.prebakeFruit === 'true' ? 'over-prebaked' : 'under-fruit')
+      : (r.corpus === 'sonker' && SELF_RISING_IDS.has(r.id) === false && r.prebakeFruit === 'true'
+          ? 'over-prebaked' : 'on-top'),
+  };
+  const point = makePoint({ ...ing, flour: 100 - (ing.oats ?? 0), salt: num(r.saltPct) ?? 0, ...technique });
+
   anchors.push({
     id: r.id,
+    point,
+    component: componentOf(point),
     source: r.source,
     title: r.title,
     url: r.url || null,
@@ -173,6 +203,73 @@ for (const r of csv) {
   });
 }
 
+// --- the clustered corpus, projected onto the basis it produced --------------
+//
+// The unified vertices ARE the centroids of these recipes, so plotting them is
+// not decoration: it is the check on whether the basis describes its own source.
+// A cluster centroid whose members scatter far off the simplex would mean the
+// four modes do not span the space they were drawn from.
+const embeddedPath = new URL('../data/embedded-recipes.json', import.meta.url);
+let embedded = [];
+try {
+  const raw = JSON.parse(readFileSync(embeddedPath, 'utf8'));
+  const unified = FAMILIES.unified;
+  for (const rec of raw.records) {
+    const ing = {
+      ...rec.ingredients,
+      flour: 100 - (rec.ingredients.oats ?? 0),
+      ...rec.technique,
+    };
+    const fit = projectOntoFamily(ing, unified);
+    embedded.push({
+      id: rec.id,
+      source: 'Food 64k',
+      title: rec.title,
+      url: null,
+      corpus: rec.category || 'clustered',
+      tier: 'T4',
+      rating: null,
+      ratingCount: null,
+      family: 'unified',
+      cluster: rec.cluster,
+      coords: Object.fromEntries(
+        Object.entries(fit.coords).map(([k, v]) => [k, Number(v.toFixed(4))]),
+      ),
+      residual: Number(fit.residual.toFixed(3)),
+      worst: { field: fit.worst.field, delta: Number(fit.worst.delta.toFixed(3)), direction: fit.worst.direction },
+      plottable: fit.plottable,
+      onPlane: fit.onPlane,
+      alternateFamily: null,
+      corrected: null,
+      point: { ...ing },
+      component: componentOf({ ...ing }),
+    });
+  }
+} catch (e) {
+  console.log(`(no embedded-recipes.json: ${e.message})`);
+}
+
+// The curated corpus is ALSO projected onto the unified basis, so the two
+// populations can be seen on the same surface — which is the only way to look at
+// the disagreement between them rather than take it on trust.
+const curatedOnUnified = [];
+for (const a of anchors) {
+  if (!a.point) continue;
+  const fit = projectOntoFamily(a.point, FAMILIES.unified);
+  curatedOnUnified.push({
+    ...a,
+    id: `${a.id}@unified`,
+    family: 'unified',
+    coords: Object.fromEntries(Object.entries(fit.coords).map(([k, v]) => [k, Number(v.toFixed(4))])),
+    residual: Number(fit.residual.toFixed(3)),
+    worst: { field: fit.worst.field, delta: Number(fit.worst.delta.toFixed(3)), direction: fit.worst.direction },
+    plottable: fit.plottable,
+    onPlane: fit.onPlane,
+    curated: true,
+  });
+}
+
+anchors.push(...embedded, ...curatedOnUnified);
 anchors.sort((a, b) => a.residual - b.residual);
 
 const out = {
